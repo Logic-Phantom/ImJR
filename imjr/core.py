@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 WORK = ROOT / "work"
 KST = timezone(timedelta(hours=9))
 SECRETS = ("HF_TOKEN", "GEMINI_API_KEY", "CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID", "TIKTOK_CLIENT_KEY",
-           "TIKTOK_CLIENT_SECRET", "TOKEN_STORE_KEY", "GITHUB_TOKEN")
+           "TIKTOK_CLIENT_SECRET", "TOKEN_STORE_KEY", "GITHUB_TOKEN", "BUFFER_API_KEY")
 
 
 _hidden: set[str] = set()

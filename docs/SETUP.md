@@ -42,11 +42,31 @@ gh workflow run daily.yml -R Logic-Phantom/ImJR -f mode=doctor
 gh workflow run daily.yml -R Logic-Phantom/ImJR -f mode=today
 ```
 
-## 5. 휴대폰 알림
+## 5. 틱톡 자동 게시 (Buffer)
 
-GitHub 앱을 설치하고 이 저장소 알림을 켜면 영상이 완성될 때 이슈 알림이 옵니다. 영상 링크는 Hugging Face에 로그인한 본인에게만 열립니다.
+1. [Buffer](https://buffer.com)에 무료로 가입하고 틱톡 채널을 연결합니다. 조랭이 영상을 올릴 틱톡 계정으로 로그인합니다.
+2. [Settings → API](https://publish.buffer.com/settings/api)에서 키를 만듭니다. 권한은 `posts:read`, `posts:write`, `account:read`, `assets:read`, `assets:write`가 필요합니다. 무료 플랜은 키를 1개까지 만들 수 있습니다.
+3. 키 등록 창을 열어 'Buffer API 키' 줄의 버튼을 누릅니다.
 
-## 6. 틱톡 초안함 전송 (선택, 실제 동작 미확인)
+```powershell
+.venv\Scripts\python -m imjr keys
+```
+
+4. 자동 게시를 켭니다. 끄려면 값을 `manual`로 바꿉니다.
+
+```powershell
+gh variable set TIKTOK_DELIVERY --body buffer -R Logic-Phantom/ImJR
+```
+
+검수를 통과한 영상만 저녁 8시 30분에 올라갑니다. 보류된 영상은 올라가지 않고, `approve`로 승인하면 게시됩니다. Buffer에 틱톡 채널이 두 개 이상이면 Variable `BUFFER_TIKTOK_NAME`에 조랭이 계정 이름을 적습니다.
+
+## 6. 휴대폰 알림
+
+GitHub 앱을 설치하고 이 저장소 알림을 켜면 영상이 완성될 때 이슈 알림이 옵니다. 저장소가 공개라서 알림에는 영상 주소를 적지 않습니다. 직접 게시할 때는 Hugging Face의 `imjr-assets` 데이터셋에서 `final` 폴더를 휴대폰에 즐겨찾기해 두면 편합니다.
+
+## 7. 틱톡 초안함 전송 (선택, 실제 동작 미확인)
+
+Buffer를 쓰면 필요 없습니다.
 
 [검토 문서](PROMPT_REVIEW.md#틱톡)의 조건을 먼저 읽어 주세요.
 

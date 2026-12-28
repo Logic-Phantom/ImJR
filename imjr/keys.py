@@ -6,15 +6,20 @@ from .core import ROOT, Blocked, cfg, env
 
 KEYS = (("HF_TOKEN", "Hugging Face 토큰", "화면에 나온 hf_ 로 시작하는 값", r"hf_[A-Za-z0-9]{20,}"),
         ("GEMINI_API_KEY", "Gemini API 키", "Google AI Studio에서 '경고' 표시가 없는 키", r"(AIza|AQ\.)[\w.-]{20,}"),
-        ("CLOUDFLARE_API_TOKEN", "Cloudflare API 토큰", "화면에 나온 토큰 값", r"[\w-]{40,}"))
+        ("CLOUDFLARE_API_TOKEN", "Cloudflare API 토큰", "화면에 나온 토큰 값", r"[\w-]{40,}"),
+        ("BUFFER_API_KEY", "Buffer API 키", "Buffer 설정의 API 화면에서 만든 키 (틱톡 자동 게시용)", r"(?!hf_|AIza|AQ\.|cfut_)[\w.-]{20,}"))
 
 
 def _works(name: str, value: str) -> bool | None:
     """연결만 확인한다 (생성 쿼터를 쓰지 않는다). None = 확인하지 못함."""
     url, headers = {"HF_TOKEN": ("https://huggingface.co/api/whoami-v2", {"Authorization": f"Bearer {value}"}),
                     "GEMINI_API_KEY": ("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1", {"x-goog-api-key": value}),
-                    "CLOUDFLARE_API_TOKEN": ("https://api.cloudflare.com/client/v4/user/tokens/verify", {"Authorization": f"Bearer {value}"})}[name]
+                    "CLOUDFLARE_API_TOKEN": ("https://api.cloudflare.com/client/v4/user/tokens/verify", {"Authorization": f"Bearer {value}"}),
+                    "BUFFER_API_KEY": ("https://api.buffer.com", {"Authorization": f"Bearer {value}"})}[name]
     try:
+        if name == "BUFFER_API_KEY":
+            r = httpx.post(url, headers=headers, json={"query": "query { account { id } }"}, timeout=20)
+            return None if r.status_code >= 500 or r.status_code == 429 else r.status_code == 200 and not r.json().get("errors")
         code = httpx.get(url, headers=headers, timeout=20).status_code
     except httpx.HTTPError:
         return None

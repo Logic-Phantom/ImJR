@@ -1,7 +1,7 @@
 from __future__ import annotations
 import argparse, json, shutil, sys
 from pathlib import Path
-from . import budget, keys, notify, pipeline, planner, prompts, providers, refs, review, run_summary, state as st, tiktok
+from . import budget, buffer, keys, notify, pipeline, planner, prompts, providers, refs, review, run_summary, state as st, tiktok
 from .core import WORK, Blocked, Deferred, ImjrError, cfg, concepts, env, flag, guard_free, load_env, log, mask, now
 from .storage import HFStorage
 
@@ -19,6 +19,11 @@ def doctor() -> int:
         rows += [("비공개 저장소", True, s.repo), ("조랭이 기준 사진", all(s.exists(refs.key(r)) for r in ("face", "sit", "front", "lie")), "refs/jorangi/")]
         if env("TIKTOK_DELIVERY") == "inbox":
             rows.append(("틱톡 연결", s.exists(tiktok.TOKEN_KEY), "초안 전송"))
+        if env("BUFFER_API_KEY"):
+            try:
+                rows.append(("틱톡 자동 게시", bool(buffer.ready()), "Buffer 채널 연결됨" + ("" if env("TIKTOK_DELIVERY") == "buffer" else " (TIKTOK_DELIVERY=buffer 로 켜야 게시)")))
+            except ImjrError as e:
+                rows.append(("틱톡 자동 게시", False, str(e)))
     except ImjrError as e:
         rows.append(("비공개 저장소", False, str(e)))
     for name, ok, note in rows:

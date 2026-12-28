@@ -47,7 +47,7 @@ def test_prompt_fields_and_identity(state, kind):
                                   "motion_description", "duration", "aspect_ratio", "positive_prompt", "negative_prompt", "korean_prompt_summary"))
         assert len(b["shots"]) == (1 if kind == "dance" else 3) and 5 <= b["duration"] <= 11
         for s in b["shots"]:
-            assert "cream-white fur" in s["keyframe_prompt"] and "folded drop ears" in s["keyframe_prompt"] and "stay exactly the same" in s["prompt_en"]
+            assert "wispy white fur" in s["keyframe_prompt"] and "the same white as the body" in s["keyframe_prompt"] and "folded drop ears" in s["keyframe_prompt"] and "stay exactly the same" in s["prompt_en"]
             assert "Photorealistic" in s["prompt_en"] and s["prompt_en"].isascii() and s["keyframe_prompt"].isascii()
         assert len(prompts.build(p, story=False)["shots"]) == 1
         m = prompts.metadata(p, "x"); text = prompts.caption(m)
@@ -89,3 +89,11 @@ def test_mask_hides_secrets(monkeypatch):
     monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "supersecret1")
     s = mask("x supersecret1 hf_abcdefghijkl https://a?access_token=zzz&b=1")
     assert "supersecret1" not in s and "hf_abc" not in s and "zzz" not in s and "b=1" in s
+
+
+def test_light_fits_place(state):
+    from imjr.core import now
+    for i in range(120):
+        c = planner.plan(state, now(), f"light-{i}")
+        assert c["light"] in concepts()["envs"][c["env"]].get("lights", [0, 1, 2])
+        assert not (c["env"] in ("living_evening", "stage") and c["light"] != 3)

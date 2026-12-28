@@ -7,6 +7,7 @@ from PIL import Image
 from imjr import copywriter, core, keys, notify, prompts, providers, refs, review, tiktok
 from imjr.core import Blocked, Deferred
 from imjr.providers import hf_space
+from imjr import storage as storage_mod
 from imjr.storage import HFStorage
 
 
@@ -82,7 +83,7 @@ def test_review_call_cap(monkeypatch, photo):
 
 class Tik:
     """틱톡 서버 흉내."""
-    def __init__(self, init=None, put=201, status="SEND_TO_USER_INBOX", refresh="r2"):
+    def __init__(self, init=None, put=201, status="SEND_TO_USER_INBOX", refresh="refresh-new-2"):
         self.init, self.put, self.status, self.refresh, self.log = init, put, status, refresh, []
     def __call__(self, r):
         u = str(r.url); self.log.append((r.method, u, r.headers.get("content-range"), r.content[:300] if r.method == "POST" else len(r.content)))
@@ -100,7 +101,7 @@ class Tik:
 def tik(monkeypatch, storage, tmp_path):
     monkeypatch.setattr(tiktok, "WORK", tmp_path / "w")
     monkeypatch.setenv("TOKEN_STORE_KEY", Fernet.generate_key().decode()); monkeypatch.setenv("TIKTOK_CLIENT_KEY", "ck-test"); monkeypatch.setenv("TIKTOK_CLIENT_SECRET", "cs-test-1")
-    tiktok._save_token(storage, "r1")
+    tiktok._save_token(storage, "refresh-old-1")
     v = tmp_path / "v.mp4"; v.write_bytes(b"0" * 3_000_000)
     return lambda server, size=None: (v.write_bytes(b"0" * size) if size else None, tiktok.send_draft(v, storage, httpx.MockTransport(server), wait=0, tries=2))[1]
 
@@ -109,8 +110,8 @@ def test_tiktok_draft_and_token_rotation(tik, storage):
     s = Tik(); assert tik(s) == "pid"
     assert [x[2] for x in s.log if x[0] == "PUT"] == ["bytes 0-2999999/3000000"]
     raw = storage.get(tiktok.TOKEN_KEY).read_bytes()
-    assert b"r2" not in raw and json.loads(tiktok._fernet().decrypt(raw))["refresh_token"] == "r2"
-    s2 = Tik(refresh="r3"); tik(s2); assert b"refresh_token=r2" in s2.log[0][3]
+    assert b"refresh-new-2" not in raw and json.loads(tiktok._fernet().decrypt(raw))["refresh_token"] == "refresh-new-2"
+    s2 = Tik(refresh="refresh-new-3"); tik(s2); assert b"refresh_token=refresh-new-2" in s2.log[0][3]
 
 
 def test_tiktok_chunks_follow_rules(tik):
@@ -172,7 +173,7 @@ def test_keys_saved_only_when_accepted(monkeypatch, tmp_path, capsys):
     (tmp_path / ".env.example").write_text("HF_TOKEN=\nGEMINI_API_KEY=\n", encoding="utf8")
     monkeypatch.setattr(keys, "ROOT", tmp_path)
     good, refused = "hf_" + "a1B2" * 8, "AIza" + "x9_-" * 9
-    typed, sent, asked = iter([f"\x16{good} ", refused, ""]), [], []
+    typed, sent, asked = iter([f"\x16{good} ", refused, "", ""]), [], []
     monkeypatch.setattr(keys.getpass, "getpass", lambda p: next(typed))
     monkeypatch.setattr(keys.httpx, "get", lambda u, headers, timeout: asked.append(u) or httpx.Response(200 if "huggingface" in u else 400))
     monkeypatch.setattr(keys.subprocess, "run", lambda a, **k: sent.append((a, k["input"])) or types.SimpleNamespace(returncode=0))
@@ -231,3 +232,17 @@ def test_storage_account_name_is_hidden(monkeypatch, capsys):
     api = types.SimpleNamespace(whoami=lambda: {"name": "my-account"}, repo_info=lambda *a, **k: types.SimpleNamespace(private=True))
     s = HFStorage("imjr-assets", api)
     assert "::add-mask::my-account" in capsys.readouterr().out and "my-account" not in core.mask(s.link("final/a/master.mp4"))
+
+
+def test_stuck_upload_is_cut_and_retried_once(monkeypatch, photo):
+    import time
+    monkeypatch.setattr(storage_mod, "LIMIT", 0.2); n = []
+    def upload(**k):
+        n.append(1)
+        if len(n) != 2: time.sleep(1)
+    api = types.SimpleNamespace(whoami=lambda: {"name": "me-test"}, repo_info=lambda *a, **k: types.SimpleNamespace(private=True), upload_file=upload)
+    s = HFStorage("imjr-assets", api)
+    assert s.put(photo, "a.jpg") == "a.jpg" and len(n) == 2
+    with pytest.raises(Deferred):
+        s.put(photo, "a.jpg")
+    assert len(n) == 4

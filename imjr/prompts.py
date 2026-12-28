@@ -13,7 +13,7 @@ REALISM = ("Photorealistic live-action footage, natural animal fur detail, reali
            "natural eye reflections, subtle organic micro movements, real camera recording")
 NEGATIVE = ("cartoon, anime, 3D animation, CGI character, plastic-looking fur, toy-like dog, plush toy, excessive smoothing, unrealistic facial expression, "
             "deformed paws, human hands, human fingers, extra limbs, extra legs, changing coat pattern, changing dog breed, face morphing, flickering fur, "
-            "unstable body proportions, unnatural camera movement, abrupt scene transition, people, text, subtitles, logo, watermark, knife, open flame, hot oil")
+            "unstable body proportions, unnatural camera movement, abrupt scene transition, people, text, subtitles, logo, watermark, knife, open flame, hot oil, bare skin, exposed private parts, yellow fur, beige ears")
 AI_NOTE = "AI로 만든 영상이에요 (실제 강아지 사진을 바탕으로 제작)"
 
 
@@ -25,7 +25,7 @@ def parts(plan: dict) -> dict:
 
 
 def _keyframe(p: dict, pose: str, follow: bool) -> str:
-    wear = "It wears nothing, only its natural fur." if p["outfit"]["en"] == "no clothes" else f"It wears {p['outfit']['en']}."
+    wear = f"It wears {p['outfit']['en']}."
     same = ("The last reference image is the previous shot of the same video: keep exactly the same kitchen, counter, lighting, camera angle, apron and hat as in it, "
             "and change only the food and the paws. ") if follow else ""
     return (f"Photo of the exact same puppy as in the reference photos. Keep its identity unchanged: {pet()['identity_en']}. {wear} {pose} {same}"
@@ -34,7 +34,7 @@ def _keyframe(p: dict, pose: str, follow: bool) -> str:
 
 
 def _motion(p: dict, action: str, manner: str) -> str:
-    return (f"The small fluffy cream-white puppy {action}. {manner} Its face, fur colour, dark muzzle, ears, clothes and paws stay exactly the same from start to finish. "
+    return (f"The small fluffy white puppy {action}. {manner} Its face, fur colour, dark muzzle, ears, clothes and paws stay exactly the same from start to finish. The outfit stays on and keeps covering its belly and hips. "
             f"Natural dog paws, not hands. {p['camera']['move']} One single continuous shot, the background does not change. {REALISM}.")
 
 
@@ -45,7 +45,8 @@ def shots(plan: dict, story: bool) -> list[dict]:
     if plan["content_type"] == "dance":
         pose = ("The puppy stands upright on its hind legs like a little dancer, facing the camera, front paws lifted in front of its chest, head slightly tilted, "
                 "big happy open-mouth smile with a pink tongue. Its whole body from ears to hind paws is visible, centred, filling about two thirds of the frame height, "
-                "with space above the head and the floor visible below the feet.")
+                "with space above the head and the floor visible below the feet. The outfit is closed in front and between the hind legs, "
+                "only the fluffy head, front paws, lower hind legs and tail stick out.")
         action = f"dances on its hind legs: it {', '.join(con['moves'])}, its fluffy tail wagging, {end}"
         return [{"ko": con["moves_ko"], "seconds": v["seconds"], "keyframe_prompt": _keyframe(p, pose, False),
                  "prompt_en": _motion(p, action, "The dance is cheerful, bouncy and rhythmic, with believable balance and both hind feet staying near the floor.")}]

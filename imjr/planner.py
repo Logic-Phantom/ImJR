@@ -39,7 +39,8 @@ def plan(state, day: datetime, job_id: str, content_type: str | None = None) -> 
         for _ in range(40):
             combo = {"content_type": kind, "concept": concept["id"], "env": rng.choice(concept.get("envs") or c["cooking_envs"]),
                      "outfit": rng.choices(range(len(c["outfits"][kind])), [3] + [1] * (len(c["outfits"][kind]) - 1))[0], "camera": rng.randrange(len(c["cameras"])),
-                     "light": rng.randrange(len(c["lights"])), "ending": rng.randrange(len(c["endings"]))}
+                     "light": 0, "ending": rng.randrange(len(c["endings"]))}
+            combo["light"] = rng.choice(c["envs"][combo["env"]].get("lights", [0, 1, 2]))      # 저녁 장소에 아침 햇살이 들지 않게
             if combo_key(combo) not in used_combos:
                 return combo | {"combo_key": combo_key(combo), "seed": rng.randrange(1, 2**31 - 1)}
     raise Blocked("최근 30일에 쓰지 않은 조합이 없습니다. config/concepts.yaml에 콘셉트를 추가하세요.", "no_new_combo")

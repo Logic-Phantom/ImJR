@@ -1,8 +1,11 @@
 """조랭이 사진과 영상을 두는 곳. Hugging Face 비공개 데이터셋(무료 100GB)을 쓰고, 테스트에서는 폴더를 쓴다."""
 from __future__ import annotations
-import shutil
+import os, shutil, threading
 from pathlib import Path
 from .core import WORK, Blocked, Deferred, cfg, env, hide
+
+
+LIMIT = 90           # 저장소 요청 하나의 제한 시간(초)
 
 
 class LocalStorage:
@@ -30,6 +33,8 @@ class HFStorage:
     def __init__(self, repo_id: str | None = None, api=None):
         self.repo = repo_id or cfg()["storage"]["repo_id"]
         if api is None:
+            os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")      # 로그가 진행 막대로 덮이지 않게
+            os.environ.setdefault("HF_HUB_DISABLE_XET", "1")                # 2026-12-28 xet 업로드가 응답 없이 멈춤 → 일반 업로드를 쓴다
             from huggingface_hub import HfApi
             if not env("HF_TOKEN"):
                 raise Blocked("HF_TOKEN이 없습니다", "no_hf_token")
@@ -42,10 +47,27 @@ class HFStorage:
         if not info.private:
             raise Blocked(f"{self.repo} 데이터셋이 공개 상태입니다. 비공개로 바꾸기 전에는 사진을 올리지 않습니다.", "storage_public")
 
+    @staticmethod
+    def _limited(fn, seconds: float):
+        """정한 시간 안에 끝나지 않으면 포기한다. 멈춘 요청 하나가 작업 전체를 묶지 않게 한다."""
+        box = {}
+        def work():
+            try:
+                box["value"] = fn()
+            except BaseException as e:      # 원래 스레드에서 다시 던진다
+                box["error"] = e
+        t = threading.Thread(target=work, daemon=True)
+        t.start(); t.join(seconds)
+        if t.is_alive():
+            raise TimeoutError
+        if "error" in box:
+            raise box["error"]
+        return box["value"]
+
     def _call(self, fn):
         from huggingface_hub.errors import HfHubHTTPError, RepositoryNotFoundError
         try:
-            return fn()
+            return self._limited(fn, LIMIT)
         except RepositoryNotFoundError as e:
             raise Blocked(f"{self.repo} 데이터셋이 없거나 권한이 없습니다", "storage_no_access") from e
         except HfHubHTTPError as e:
@@ -60,7 +82,11 @@ class HFStorage:
         return self._call(lambda: self.api.file_exists(self.repo, key, repo_type="dataset"))
 
     def put(self, src: Path, key: str) -> str:
-        self._call(lambda: self.api.upload_file(path_or_fileobj=str(src), path_in_repo=key, repo_id=self.repo, repo_type="dataset", commit_message=f"add {key}"))
+        send = lambda: self._call(lambda: self.api.upload_file(path_or_fileobj=str(src), path_in_repo=key, repo_id=self.repo, repo_type="dataset", commit_message=f"add {key}"))
+        try:
+            send()
+        except Deferred:                    # 같은 파일을 같은 이름으로 올리므로 한 번 더 해도 안전하다
+            send()
         return key
 
     def get(self, key: str) -> Path:

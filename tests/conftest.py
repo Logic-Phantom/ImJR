@@ -9,7 +9,7 @@ from imjr.storage import LocalStorage
 
 @pytest.fixture(autouse=True)
 def isolate(monkeypatch, tmp_path):
-    for k in (*SECRETS, "ENABLE_PAID_API", "FREE_VIDEO_MODE", "ENABLE_BROWSER_AUTOMATION", "VIDEO_PROVIDER", "VIDEO_GENERATION_MODE", "MAX_DAILY_VIDEO_CREDIT", "TIKTOK_DELIVERY", "DRY_RUN"):
+    for k in (*SECRETS, "ENABLE_PAID_API", "FREE_VIDEO_MODE", "ENABLE_BROWSER_AUTOMATION", "VIDEO_PROVIDER", "VIDEO_GENERATION_MODE", "MAX_DAILY_VIDEO_CREDIT", "TIKTOK_DELIVERY", "BUFFER_TIKTOK_NAME", "DRY_RUN"):
         monkeypatch.delenv(k, raising=False)
     for mod in (core, refs):
         monkeypatch.setattr(mod, "WORK", tmp_path / "work")

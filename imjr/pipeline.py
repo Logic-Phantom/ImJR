@@ -2,7 +2,7 @@
 from __future__ import annotations
 import json
 from datetime import date, timedelta
-from . import budget, copywriter, media, music, notify, planner, prompts, providers, refs, review, state as st, tiktok
+from . import budget, buffer, copywriter, media, music, notify, planner, prompts, providers, refs, review, state as st, tiktok
 from .core import Blocked, Deferred, ImjrError, cfg, env, flag, log, now, pet
 
 MAX_ATTEMPTS = 4          # 한 작업을 이어서 시도하는 횟수. 넘으면 FAILED (무한 재시도 금지)
@@ -138,13 +138,19 @@ def where(key: str) -> str:
 
 
 def message(job: dict) -> tuple[str, str]:
-    good = job["status"] in (st.READY, st.SENT)
-    head = "게시 준비" if good else "검수 보류"
+    good, auto = job["status"] in (st.READY, st.SENT), job["status"] == st.SENT and job.get("delivery") == "buffer"
+    head = "자동 게시 예약" if auto else "게시 준비" if good else "검수 보류"
     lines = [job["prompt_ko"], ""]
     if not good:
         lines += [f"**보류 이유:** {job['error_message']}", "", "직접 보고 괜찮으면 게시해도 됩니다. 버리려면 이슈를 '계획 없음'으로 닫아 주세요.", ""]
     if job["final_object_key"]:
         lines += [f"**영상:** {where(job['final_object_key'])}", ""]
+    if auto:
+        lines += [f"**{job['post_at'] or '지금 바로'}** 틱톡에 전체 공개로 올라갑니다. 하실 일은 없습니다.", "올리고 싶지 않으면 그 전에 Buffer 앱의 예약 목록에서 지워 주세요.", "",
+                  "```text", prompts.caption(job["metadata"]), "```"]
+    elif job["final_object_key"]:
+        if job.get("error_code") and good:
+            lines += [f"**자동 게시 안 됨:** {job['error_message']}", ""]
         lines += ["1. 틱톡 앱 알림함에서 초안을 엽니다." if job["status"] == st.SENT else f"1. 휴대폰에 즐겨찾기해 둔 조랭이 영상 폴더에서 **{job['id']}** 을 열어 영상을 내려받고 틱톡에 올립니다.",
                   "2. 아래 문구를 붙여 넣습니다.", "3. 게시 화면의 더 보기에서 **AI 생성 콘텐츠** 표시를 켭니다.", f"4. 추천 게시 시각은 **{cfg()['delivery']['post_time']}** 입니다 (다른 채널과 겹치지 않는 시간).", "5. 게시한 뒤 이 이슈를 닫으면 '게시함'으로 기록됩니다.", "",
                   "```text", prompts.caption(job["metadata"]), "```"]
@@ -155,6 +161,16 @@ def message(job: dict) -> tuple[str, str]:
 
 def deliver(state, job: dict, storage) -> None:
     """합격 영상만 틱톡 초안으로 보낸다. 공개 게시는 항상 사용자가 누른다."""
+    if job["status"] == st.READY and env("TIKTOK_DELIVERY", "manual") == "buffer" and not flag("DRY_RUN", False) and not job.get("tiktok_sent"):
+        state.update(job, tiktok_sent="SENDING")            # 보내는 중에 끊겨도 두 번 올리지 않는다
+        try:
+            pid, at = buffer.schedule(storage.get(job["final_object_key"]), prompts.caption(job["metadata"]))
+            state.update(job, status=st.SENT, delivery="buffer", tiktok_sent=pid, post_at=at, error_message=None, error_code=None)
+            state.record(job, "SCHEDULED")
+            log(f"틱톡 자동 게시 예약: {at or '바로 게시'}")
+        except ImjrError as e:                              # 예약하지 못하면 직접 올릴 수 있게 안내한다
+            state.update(job, tiktok_sent="UNCERTAIN" if isinstance(e, buffer.Uncertain) else "FAILED", error_message=str(e), error_code=e.code)
+            log(f"틱톡 자동 게시 예약 실패: {e}")
     if job["status"] == st.READY and env("TIKTOK_DELIVERY", "manual") == "inbox" and not flag("DRY_RUN", False) and not job.get("tiktok_sent"):
         state.update(job, tiktok_sent="SENDING")            # 보내는 중에 끊겨도 두 번 보내지 않는다
         try:
@@ -170,15 +186,37 @@ def deliver(state, job: dict, storage) -> None:
         title, body = message(job)
         if n := notify.open_issue(title, body):
             state.update(job, issue=n, notified=True)
-            state.record(job, "WAITING_USER" if job["status"] != st.SENT else "DRAFT_SENT")
+            if job.get("delivery") != "buffer":
+                state.record(job, "WAITING_USER" if job["status"] != st.SENT else "DRAFT_SENT")
         else:
             log("알림을 보내지 못했습니다. 다음 실행에서 다시 알립니다.")
+
+
+def sync_posts(state) -> None:
+    """예약한 게시물이 실제로 올라갔는지 Buffer에서 확인한다. 실패했으면 직접 올릴 수 있게 다시 알린다."""
+    for j in state.jobs:
+        if j["status"] == st.SENT and j.get("delivery") == "buffer":
+            try:
+                s, note = buffer.status(j["tiktok_sent"])
+            except ImjrError as e:                          # 확인만 못 한 것이다. 이미 올라갔을 수 있으니 다시 올리라고 하지 않는다
+                log(f"게시 상태 확인 실패: {e}")
+                continue
+            if s == "sent":
+                state.update(j, status=st.POSTED, post_url=note)
+                state.record(j, st.POSTED)
+            elif s == "gone":                               # 사용자가 Buffer에서 예약을 지웠다
+                state.update(j, status=st.REJECTED)
+                state.record(j, st.REJECTED)
+            elif s == "error":
+                state.update(j, status=st.READY, delivery=None, tiktok_sent="FAILED", error_message=note or "게시 실패", error_code="post_failed", notified=False)
+                state.record(j, "FAILED")
+                deliver(state, j, None)
 
 
 def sync_issues(state) -> None:
     """사용자가 닫은 이슈를 게시 이력에 반영한다."""
     for j in state.jobs:
-        if j["status"] in st.WAITING_USER and j.get("notified") and (why := notify.closed_as(j["issue"])):
+        if j["status"] in st.WAITING_USER and j.get("delivery") != "buffer" and j.get("notified") and (why := notify.closed_as(j["issue"])):
             posted = why == "completed" and j["final_object_key"]
             state.update(j, status=st.POSTED if posted else st.REJECTED)
             state.record(j, st.POSTED if posted else st.REJECTED)
@@ -210,6 +248,7 @@ def advance(state, job: dict, storage) -> dict:
 
 def daily(state, storage, content_type: str | None = None, extra: bool = False) -> dict | None:
     """extra=True는 사용자가 직접 요청한 추가 제작. 하루 개수 제한만 풀고 무료 한도 검사는 그대로 한다."""
+    sync_posts(state)
     sync_issues(state)
     job = None if extra else todays_job(state, now().date())
     if job is None:

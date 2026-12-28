@@ -78,21 +78,22 @@ cooking:
 envs:
   living_beige: {ko: "베이지 톤 거실", en: "a bright modern living room in soft beige tones, a thick light rug on a wooden floor, a beige sofa, green potted plants and a warm glowing lamp behind"}
   living_white: {ko: "햇살 드는 하얀 거실", en: "a bright airy living room with a cream sofa, sheer white curtains, a pale grey rug on a wooden floor and a green plant on a small wooden table behind"}
-  living_evening: {ko: "저녁 거실", en: "a cozy modern living room in the evening, a light rug on a wooden floor, a beige sofa and warm lamps behind"}
+  living_evening: {ko: "저녁 거실", en: "a cozy modern living room in the evening, a light rug on a wooden floor, a beige sofa and warm lamps behind", lights: [3]}
   bedroom: {ko: "포근한 침실", en: "a bright cozy bedroom with a soft light rug, white bedding and a warm lamp behind"}
   studio: {ko: "댄스 연습실", en: "a bright clean dance studio with a pale wooden floor and large windows behind"}
-  stage: {ko: "작은 무대", en: "a small real stage with a warm beige curtain and one soft spotlight"}
+  stage: {ko: "작은 무대", en: "a small real stage with a warm beige curtain and one soft spotlight", lights: [3]}
   garden: {ko: "마당", en: "a small sunny garden with short grass and soft green plants behind"}
   kitchen_floor: {ko: "주방 한가운데", en: "the floor of a bright modern cream kitchen with a small light rug, cabinets and green plants behind"}
   kitchen_cream: {ko: "크림색 주방", en: "a bright modern cream kitchen with a wooden counter, open shelves with glass jars, steel canisters, green herbs and a window behind"}
   kitchen_white: {ko: "하얀 주방", en: "a bright clean white kitchen with a pale stone counter, wooden shelves, green plants and a window behind"}
-  kitchen_warm: {ko: "따뜻한 저녁 주방", en: "a cozy modern beige kitchen with a wooden counter, warm shelf lights, glass jars and herbs behind"}
+  kitchen_warm: {ko: "따뜻한 저녁 주방", en: "a cozy modern beige kitchen with a wooden counter, warm shelf lights, glass jars and herbs behind", lights: [2, 3]}
 cooking_envs: [kitchen_cream, kitchen_white, kitchen_warm]
 outfits:
   dance:
-    - {ko: "옷 없이 자연 그대로", en: "no clothes"}
-    - {ko: "하늘색 반다나", en: "a small plain light blue bandana around its neck"}
-    - {ko: "크림색 반다나", en: "a small plain cream bandana around its neck"}
+    # 두 발로 서면 배 아래쪽 맨살이 드러나서 (2026-12-28 확인) 배와 엉덩이까지 덮는 옷만 쓴다. 첫 번째는 실제 사진 속 조끼와 같은 느낌
+    - {ko: "베이지 뽀글이 우주복", en: "a cosy beige curly teddy-fleece dog onesie that fully covers its chest, belly, hips and upper hind legs"}
+    - {ko: "하늘색 니트 멜빵바지", en: "soft light blue knitted dog dungarees with a bib that fully cover its chest, belly, hips and upper hind legs"}
+    - {ko: "크림색 후드 우주복", en: "a plain cream cotton hooded dog onesie, hood down, that fully covers its chest, belly, hips and upper hind legs"}
   cooking:
     - {ko: "발바닥 무늬 크림색 앞치마와 셰프 모자", en: "a cream apron with one simple black paw print on the chest and a tall puffy white chef hat"}
     - {ko: "발바닥 무늬 하늘색 앞치마와 셰프 모자", en: "a pale blue apron with one simple white paw print on the chest and a tall puffy white chef hat"}
@@ -105,6 +106,7 @@ lights:
   - {ko: "아침 햇살", en: "soft bright morning daylight"}
   - {ko: "고른 자연광", en: "even bright natural daylight"}
   - {ko: "자연광과 따뜻한 조명", en: "soft daylight mixed with warm lamp light"}
+  - {ko: "포근한 저녁 조명", en: "warm bright evening lamp light"}   # 저녁 장소 전용. 장소의 lights에 적힌 번호만 고른다 (없으면 0~2)
 endings:
   - {ko: "카메라를 보고 활짝 웃으며 마무리", en: "then looks straight into the camera with a big happy open-mouth smile"}
   - {ko: "고개를 갸웃하며 웃는 마무리", en: "then tilts its head at the camera, smiling with its tongue slightly out"}
