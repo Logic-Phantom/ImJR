@@ -16,5 +16,14 @@
   "published_at": null,
   "created_at": "2026-12-28T17:24:45+09:00",
   "publish_status": "REJECTED"
+ },
+ {
+  "id": "20261228-03-tiktok",
+  "job_id": "20261228-03",
+  "content_id": null,
+  "platform": "tiktok",
+  "published_at": null,
+  "created_at": "2026-12-28T17:32:24+09:00",
+  "publish_status": "WAITING_USER"
  }
 ]
