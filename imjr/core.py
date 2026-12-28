@@ -12,6 +12,17 @@ SECRETS = ("HF_TOKEN", "GEMINI_API_KEY", "CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACC
            "TIKTOK_CLIENT_SECRET", "TOKEN_STORE_KEY", "GITHUB_TOKEN")
 
 
+_hidden: set[str] = set()
+
+
+def hide(value: str) -> None:
+    """비밀은 아니지만 공개 저장소의 로그·알림·기록에 남기지 않을 값 (저장소 계정 이름)."""
+    if len(value) > 2 and value not in _hidden:
+        _hidden.add(value)
+        if os.environ.get("GITHUB_ACTIONS"):
+            print(f"::add-mask::{value}", flush=True)
+
+
 class ImjrError(Exception):
     """code는 실행 요약과 작업 기록에 남는 원인 이름이다 (영문·밑줄만)."""
     code = "error"
@@ -75,6 +86,8 @@ def mask(text: str) -> str:
         v = os.environ.get(k)
         if v and len(v) > 5:
             text = text.replace(v, "***")
+    for v in _hidden:
+        text = text.replace(v, "***")
     return re.sub(r"((?:access_token|refresh_token|key|token)=)[^&\s\"']+|\bhf_[A-Za-z0-9]{8,}", lambda m: (m.group(1) or "") + "***", text)
 
 

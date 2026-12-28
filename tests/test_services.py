@@ -1,10 +1,10 @@
 """외부 서비스 규격: 가짜 서버로 요청 모양과 오류 처리를 확인한다."""
 import base64, io, json, types
 import httpx
-import pytest, pytest
+import pytest
 from cryptography.fernet import Fernet
 from PIL import Image
-from imjr import keys, notify, providers, refs, review, tiktok
+from imjr import copywriter, core, keys, notify, prompts, providers, refs, review, tiktok
 from imjr.core import Blocked, Deferred
 from imjr.providers import hf_space
 from imjr.storage import HFStorage
@@ -76,8 +76,8 @@ def test_review_without_key_never_passes(photo):
 def test_review_call_cap(monkeypatch, photo):
     monkeypatch.setenv("GEMINI_API_KEY", "gm-test-key"); n = []
     t = httpx.MockTransport(lambda r: n.append(1) or httpx.Response(429))
-    for _ in range(6): review.judge([photo], [photo], "s", video=False, transport=t)
-    assert len(n) == 8
+    for _ in range(8): review.judge([photo], [photo], "s", video=False, transport=t)
+    assert len(n) == core.cfg()["review"]["max_calls"]
 
 
 class Tik:
@@ -201,3 +201,33 @@ def test_github_save_retries_and_hides_value(monkeypatch, tmp_path):
     with pytest.raises(keys.Blocked) as e:
         keys.save("HF_TOKEN", value)
     assert "HTTP 500" in str(e.value) and value not in str(e.value)
+
+
+JOB = {"prompt_ko": "[댄스] 거실", "metadata": {"video_title": "기본", "video_description": f"기본\n설명\n{prompts.AI_NOTE}", "hashtags": ["#조랭이", "#강아지댄스", "#dancingdog", "#강아지", "#AI영상"]}}
+
+
+def _writer(monkeypatch, photo, answer, recent=()):
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key-123")
+    reply = httpx.MockTransport(lambda q: httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": json.dumps(answer)}]}}]}))
+    return copywriter.write(JOB, [photo], list(recent), reply)
+
+
+def test_post_text_is_written_from_video(monkeypatch, photo):
+    m = _writer(monkeypatch, photo, {"title": "간식 소리 듣자마자 이 상태", "description": "거실이 무대가 됐어요. 여러분 집 강아지는 언제 제일 신나나요?", "hashtags": ["#춤추는강아지", "반려견", "dogdance", "나쁜 태그!"]})
+    text = prompts.caption(m)
+    assert m["text_source"] == "ai" and text.startswith("간식 소리 듣자마자 이 상태\n") and prompts.AI_NOTE in text
+    assert m["hashtags"] == ["#조랭이", "#춤추는강아지", "#반려견", "#dogdance", "#AI영상"]
+
+
+@pytest.mark.parametrize("title,desc", [("몸무게 2kg의 바이브", "거실이 무대가 됐어요. 여러분은 어떤가요?"), ("간식 소리 듣자마자", "실제로 배운 춤이에요. 신기하지 않나요 여러분?"), ("짧음", "거실이 무대가 됐어요. 여러분은 어떤가요?"),
+                                        ("Only English title", "거실이 무대가 됐어요. 여러분은 어떤가요?"), ("최근에 쓴 제목이에요", "거실이 무대가 됐어요. 여러분은 어떤가요?")])
+def test_bad_post_text_falls_back(monkeypatch, photo, title, desc):
+    m = _writer(monkeypatch, photo, {"title": title, "description": desc, "hashtags": []}, ["최근에 쓴 제목이에요!"])
+    assert m["text_source"] == "template" and m["video_title"] == "기본"
+
+
+def test_storage_account_name_is_hidden(monkeypatch, capsys):
+    monkeypatch.setattr(core, "_hidden", set()); monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    api = types.SimpleNamespace(whoami=lambda: {"name": "my-account"}, repo_info=lambda *a, **k: types.SimpleNamespace(private=True))
+    s = HFStorage("imjr-assets", api)
+    assert "::add-mask::my-account" in capsys.readouterr().out and "my-account" not in core.mask(s.link("final/a/master.mp4"))

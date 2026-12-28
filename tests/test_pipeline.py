@@ -14,6 +14,7 @@ def test_dance_day_to_ready(world, state, storage):
     assert j["status"] == st.READY and j["final_object_key"] and world.calls["keyframe"] == 1 and world.calls["video"] == 1
     title, body = world.calls["issue"][0]
     assert "게시 준비" in title and "AI 생성 콘텐츠" in body and "20:30" in body and "#조랭이" in body and j["source_resolution"] == "270x480@16"
+    assert f"final/{j['id']}/master.mp4" in body and "huggingface.co" not in body and str(storage.root) not in body
     assert storage.exists(f"jobs/{j['id']}/manifest.json") and storage.exists(f"jobs/{j['id']}/prompt-ko.txt")
 
 

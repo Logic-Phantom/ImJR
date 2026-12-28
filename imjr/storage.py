@@ -2,7 +2,7 @@
 from __future__ import annotations
 import shutil
 from pathlib import Path
-from .core import WORK, Blocked, Deferred, cfg, env
+from .core import WORK, Blocked, Deferred, cfg, env, hide
 
 
 class LocalStorage:
@@ -37,6 +37,7 @@ class HFStorage:
         self.api = api
         if "/" not in self.repo:                       # 계정 이름은 공개 저장소에 적지 않고 토큰에서 알아낸다
             self.repo = f"{self._call(self.api.whoami)['name']}/{self.repo}"
+        hide(self.repo.split("/")[0])
         info = self._call(lambda: self.api.repo_info(self.repo, repo_type="dataset"))
         if not info.private:
             raise Blocked(f"{self.repo} 데이터셋이 공개 상태입니다. 비공개로 바꾸기 전에는 사진을 올리지 않습니다.", "storage_public")
@@ -68,5 +69,5 @@ class HFStorage:
         return Path(self._call(lambda: self.api.hf_hub_download(self.repo, key, repo_type="dataset", local_dir=WORK / "hf")))
 
     def link(self, key: str) -> str:
-        """로그인한 본인만 열리는 주소."""
+        """로그인한 본인만 열리는 주소. 계정 이름이 들어 있어 공개 이슈에는 적지 않는다."""
         return f"https://huggingface.co/datasets/{self.repo}/blob/main/{key}"

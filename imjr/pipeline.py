@@ -2,7 +2,7 @@
 from __future__ import annotations
 import json
 from datetime import date, timedelta
-from . import budget, media, music, notify, planner, prompts, providers, refs, review, state as st, tiktok
+from . import budget, copywriter, media, music, notify, planner, prompts, providers, refs, review, state as st, tiktok
 from .core import Blocked, Deferred, ImjrError, cfg, env, flag, log, now, pet
 
 MAX_ATTEMPTS = 4          # 한 작업을 이어서 시도하는 횟수. 넘으면 FAILED (무한 재시도 금지)
@@ -83,7 +83,7 @@ def make_videos(state, job: dict, storage) -> None:
     p = providers.VIDEO[job["provider"]]()
     if p.mode == "manual":
         if not job["issue"]:
-            n = notify.open_issue(f"[생성 필요] {job['id']} {job['metadata']['video_title']}", p.guide(job, storage.link(job["shots"][0]["keyframe_key"])) + "\n\n" + job["prompt_ko"])
+            n = notify.open_issue(f"[생성 필요] {job['id']} {job['metadata']['video_title']}", p.guide(job, where(job["shots"][0]["keyframe_key"])) + "\n\n" + job["prompt_ko"])
             state.update(job, issue=n)
         state.update(job, status=st.WAITING_SOURCE)
         return
@@ -118,9 +118,12 @@ def finish(state, job: dict, storage) -> None:
     out = media.master(srcs, music.write(d / "music.wav", con["mood"], con["bpm"], seconds, job["seed"]), d / "master.mp4")
     motion = [media.motion_check(s) for s in srcs]                  # 장면마다 검사한다 (계획된 장면 전환은 문제가 아니다)
     problems = sorted({x for m in motion for x in m["problems"]})
-    r = review.judge(refs.fetch(storage, job["content_type"])[:2], media.stills(d / "master.mp4", cfg()["review"]["frames"], d / "stills"), job["prompt_ko"], video=True, cuts=len(srcs) - 1)
+    stills = media.stills(d / "master.mp4", cfg()["review"]["frames"], d / "stills")
+    r = review.judge(refs.fetch(storage, job["content_type"])[:2], stills, job["prompt_ko"], video=True, cuts=len(srcs) - 1)
     job["checks"] |= {"motion": motion, "video": r}
     key = storage.put(d / "master.mp4", f"final/{job['id']}/master.mp4")
+    if r["verdict"] == "PASS":
+        job["metadata"] = copywriter.write(job, stills[::2], [j["metadata"]["video_title"] for j in state.recent(now(), 60) if j["id"] != job["id"]])
     ok = r["verdict"] == "PASS" and not problems
     why = None if ok else "; ".join(x for x in (", ".join(problems), r["reason"] or ", ".join(r["failed"])) if x)
     state.update(job, status=st.READY if ok else st.HOLD, final_object_key=key, source_sha256=digest, duration=round(seconds, 1),
@@ -129,15 +132,20 @@ def finish(state, job: dict, storage) -> None:
     log(f"검수: {job['status']} 닮음 {r['identity']} {why or ''}")
 
 
-def message(job: dict, storage) -> tuple[str, str]:
+def where(key: str) -> str:
+    """저장소가 공개라 알림에는 계정 이름이 든 주소 대신 비공개 저장소 안의 위치만 적는다."""
+    return f"비공개 저장소의 `{key}`"
+
+
+def message(job: dict) -> tuple[str, str]:
     good = job["status"] in (st.READY, st.SENT)
     head = "게시 준비" if good else "검수 보류"
     lines = [job["prompt_ko"], ""]
     if not good:
         lines += [f"**보류 이유:** {job['error_message']}", "", "직접 보고 괜찮으면 게시해도 됩니다. 버리려면 이슈를 '계획 없음'으로 닫아 주세요.", ""]
     if job["final_object_key"]:
-        lines += [f"**영상(본인만 열림):** {storage.link(job['final_object_key'])}", ""]
-        lines += ["1. 틱톡 앱 알림함에서 초안을 엽니다." if job["status"] == st.SENT else "1. 휴대폰에서 위 링크를 열어 영상을 내려받고 틱톡에 올립니다.",
+        lines += [f"**영상:** {where(job['final_object_key'])}", ""]
+        lines += ["1. 틱톡 앱 알림함에서 초안을 엽니다." if job["status"] == st.SENT else f"1. 휴대폰에 즐겨찾기해 둔 조랭이 영상 폴더에서 **{job['id']}** 을 열어 영상을 내려받고 틱톡에 올립니다.",
                   "2. 아래 문구를 붙여 넣습니다.", "3. 게시 화면의 더 보기에서 **AI 생성 콘텐츠** 표시를 켭니다.", f"4. 추천 게시 시각은 **{cfg()['delivery']['post_time']}** 입니다 (다른 채널과 겹치지 않는 시간).", "5. 게시한 뒤 이 이슈를 닫으면 '게시함'으로 기록됩니다.", "",
                   "```text", prompts.caption(job["metadata"]), "```"]
     ident = (job["checks"].get("video") or job["shots"][0]["review"] or {}).get("identity")
@@ -159,7 +167,7 @@ def deliver(state, job: dict, storage) -> None:
             state.update(job, tiktok_sent=None if isinstance(e, Deferred) else "FAILED", error_message=str(e), error_code=e.code)
             log(f"틱톡 초안 전송 실패: {e}")
     if not job.get("notified"):
-        title, body = message(job, storage)
+        title, body = message(job)
         if n := notify.open_issue(title, body):
             state.update(job, issue=n, notified=True)
             state.record(job, "WAITING_USER" if job["status"] != st.SENT else "DRAFT_SENT")

@@ -22,7 +22,7 @@ def _part(path: Path, side: int) -> dict:
     return {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(buf.getvalue()).decode()}}
 
 
-def _ask(parts: list[dict], transport=None) -> dict | None:
+def gemini_json(parts: list[dict], transport=None) -> dict | None:
     global _calls
     models, key = cfg()["review"]["models"], env("GEMINI_API_KEY")
     if not key:
@@ -61,7 +61,7 @@ def judge(refs: list[Path], images: list[Path], scene: str, video: bool, cuts: i
            f"\"items\": {{{', '.join(chr(34) + i + chr(34) + ': true|false' for i in items)}}}, \"reason_ko\": \"문제를 한국어 한 문장으로, 없으면 빈 문자열\"}}\n"
            "Meaning of items (true = no problem): " + "; ".join(f"{i} = {ITEMS[i]}" for i in items))
     parts = [{"text": ask}, {"text": "REFERENCE"}, *[_part(p, 640) for p in refs], {"text": "TO INSPECT"}, *[_part(p, 640) for p in images]]
-    r = _ask(parts, transport)
+    r = gemini_json(parts, transport)
     try:
         score, got = int(r["identity_score"]), r["items"]
         failed = [i for i in items if got.get(i) is not True]
