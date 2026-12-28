@@ -2,40 +2,34 @@
 
 비밀 값은 채팅이나 파일에 적지 말고 아래 명령의 입력 창에 직접 붙여 넣습니다.
 
-## 1. Hugging Face (필수)
+## 1. 저장소와 키 만들기
 
-1. [새 데이터셋](https://huggingface.co/new-dataset)에서 이름 `imjr-assets`, **Private**으로 만듭니다.
-2. [토큰 만들기](https://huggingface.co/settings/tokens/new?tokenType=fineGrained)에서 Fine-grained 토큰을 만듭니다. 권한은 `imjr-assets` 데이터셋의 읽기와 쓰기만 켭니다.
-3. 등록합니다.
+| 서비스 | 할 일 |
+|---|---|
+| Hugging Face (필수) | [새 데이터셋](https://huggingface.co/new-dataset)에서 `imjr-assets`를 **Private**으로 만들고, [Fine-grained 토큰](https://huggingface.co/settings/tokens/new?tokenType=fineGrained)에 `imjr-assets`의 읽기와 쓰기만 켭니다. |
+| Gemini (권장) | [Google AI Studio](https://aistudio.google.com/apikey)의 키. 결제 등급이 '무료 등급'인 프로젝트여야 합니다. 없으면 모든 영상이 '검수 보류'로 옵니다. |
+| Cloudflare (권장) | Workers AI 화면의 REST API에서 토큰을 만듭니다. 없으면 요리 영상이 한 장면으로 나옵니다. |
 
-```powershell
-gh secret set HF_TOKEN -R Logic-Phantom/ImJR
-```
+## 2. 키 등록
 
-4. 같은 토큰을 이 폴더의 `.env`에 `HF_TOKEN=` 뒤에 적고 기준 사진을 올립니다. 한 번만 하면 됩니다.
-
-```powershell
-.venv\Scripts\python -m imjr refs-upload
-```
-
-## 2. Gemini (권장)
-
-없으면 자동 심사를 못 해서 모든 영상이 '검수 보류'로 옵니다. [Google AI Studio](https://aistudio.google.com/apikey)의 키를 씁니다. 결제를 연결하지 않은 프로젝트의 키여야 무료 등급입니다.
+한 번에 하나씩 묻습니다. 값은 화면에 보이지 않고, 이 폴더의 `.env`(커밋 제외)와 GitHub Secrets에만 저장됩니다.
 
 ```powershell
-gh secret set GEMINI_API_KEY -R Logic-Phantom/ImJR
+.venv\Scripts\python -m imjr keys
 ```
 
-## 3. Cloudflare (권장)
-
-있으면 요리 영상이 3장면이 되고 키프레임 후보를 2장까지 만듭니다. 없으면 한 장면으로 만듭니다. 토큰 권한은 Workers AI 읽기와 실행이면 됩니다.
+Cloudflare를 쓰려면 계정 번호(Account ID)도 등록합니다.
 
 ```powershell
 gh secret set CLOUDFLARE_ACCOUNT_ID -R Logic-Phantom/ImJR
 ```
 
+## 3. 기준 사진 등록
+
+한 번만 하면 됩니다.
+
 ```powershell
-gh secret set CLOUDFLARE_API_TOKEN -R Logic-Phantom/ImJR
+.venv\Scripts\python -m imjr refs-upload
 ```
 
 ## 4. 점검과 첫 실행

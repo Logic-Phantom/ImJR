@@ -3,7 +3,7 @@ import base64, io, json, types
 import httpx, pytest
 from cryptography.fernet import Fernet
 from PIL import Image
-from imjr import notify, providers, refs, review, tiktok
+from imjr import keys, notify, providers, refs, review, tiktok
 from imjr.core import Blocked, Deferred
 from imjr.providers import hf_space
 from imjr.storage import HFStorage
@@ -165,3 +165,16 @@ def test_issue_state(monkeypatch):
     t = lambda d, c=200: httpx.MockTransport(lambda r: httpx.Response(c, json=d))
     assert notify.open_issue("t", "b", t({"number": 3}, 201)) == 3 and notify.closed_as(3, t({"state": "open"})) is None
     assert notify.closed_as(3, t({"state": "closed", "state_reason": "not_planned"})) == "not_planned" and notify.closed_as(3, t({}, 500)) is None
+
+
+def test_keys_saved_only_when_accepted(monkeypatch, tmp_path, capsys):
+    (tmp_path / ".env.example").write_text("HF_TOKEN=\nGEMINI_API_KEY=\n", encoding="utf8")
+    monkeypatch.setattr(keys, "ROOT", tmp_path)
+    typed, sent = iter(["\x16hf_goodvalue123 ", "bad-key-456", ""]), []
+    monkeypatch.setattr(keys.getpass, "getpass", lambda p: next(typed))
+    monkeypatch.setattr(keys.httpx, "get", lambda u, headers, timeout: httpx.Response(200 if "huggingface" in u else 400))
+    monkeypatch.setattr(keys.subprocess, "run", lambda a, **k: sent.append((a, k["input"])) or types.SimpleNamespace(returncode=0))
+    assert keys.setup() == 1
+    text, out = (tmp_path / ".env").read_text(encoding="utf8"), capsys.readouterr().out
+    assert "HF_TOKEN=hf_goodvalue123\n" in text and "bad-key" not in text and [s[1] for s in sent] == ["hf_goodvalue123"]
+    assert "hf_goodvalue123" not in str(sent[0][0]) and "goodvalue" not in out and "bad-key" not in out

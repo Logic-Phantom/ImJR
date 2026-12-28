@@ -1,7 +1,7 @@
 from __future__ import annotations
 import argparse, json, shutil, sys
 from pathlib import Path
-from . import budget, notify, pipeline, planner, prompts, providers, refs, review, run_summary, state as st, tiktok
+from . import budget, keys, notify, pipeline, planner, prompts, providers, refs, review, run_summary, state as st, tiktok
 from .core import WORK, Blocked, Deferred, ImjrError, cfg, concepts, env, flag, guard_free, load_env, log, mask, now
 from .storage import HFStorage
 
@@ -57,7 +57,7 @@ def main() -> int:
     sp.add_parser("refs-upload", help="기준 사진을 비공개 저장소에 등록")
     x = sp.add_parser("ingest", help="직접 만든 MP4 등록 (PixVerse 수동 모드)"); x.add_argument("job"); x.add_argument("file", type=Path); x.add_argument("--credits", type=float, default=0)
     x = sp.add_parser("approve", help="보류된 영상을 합격 처리하고 전달"); x.add_argument("job")
-    sp.add_parser("status", help="최근 작업과 무료 한도 사용량"); sp.add_parser("doctor", help="연결 점검"); sp.add_parser("tiktok-auth", help="틱톡 초안 전송 연결 (직접 로그인)")
+    sp.add_parser("status", help="최근 작업과 무료 한도 사용량"); sp.add_parser("doctor", help="연결 점검"); sp.add_parser("keys", help="키를 한 번에 등록 (직접 입력)"); sp.add_parser("tiktok-auth", help="틱톡 초안 전송 연결 (직접 로그인)")
     a = ap.parse_args()
     if a.cmd == "daily":
         return run_daily(a)
@@ -65,6 +65,8 @@ def main() -> int:
         guard_free()
         if a.cmd == "doctor":
             return doctor()
+        if a.cmd == "keys":
+            return keys.setup()
         state = st.State()
         if a.cmd == "plan":
             t = now(); p = planner.plan(state, t, f"{t:%Y%m%d}-01", a.type); b = prompts.build(p)

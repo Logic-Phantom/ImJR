@@ -16,7 +16,7 @@
 
 | 항목 | 상태 |
 |---|---|
-| 기획, 프롬프트, 후처리, 검사, 알림 코드 | 구현 완료. 자동 테스트 77개 통과 (외부 서비스는 가짜로 대체) |
+| 기획, 프롬프트, 후처리, 검사, 알림 코드 | 구현 완료. 자동 테스트 78개 통과 (외부 서비스는 가짜로 대체) |
 | 무료 이미지 생성 | 조랭이 사진 2장으로 1회 성공 (16초) |
 | 무료 영상 생성 | 5초 영상 1회 성공 (57초, 480x832) |
 | 후처리 | 위 영상으로 1080x1920, 30fps 변환 성공 |
@@ -49,6 +49,7 @@ ImJR
 │  ├─ budget.py              무료 한도 장부
 │  ├─ storage.py             비공개 저장소
 │  ├─ refs.py                기준 사진 등록
+│  ├─ keys.py                키 등록
 │  ├─ notify.py              GitHub 이슈 알림
 │  ├─ tiktok.py              틱톡 초안함 전송 (선택)
 │  ├─ state.py               작업·게시 이력
@@ -76,6 +77,7 @@ python -m venv .venv; .venv\Scripts\pip install -r requirements.txt
 | `python -m imjr ref-add face 사진.jpg --crop 왼쪽,위,오른쪽,아래` | 기준 사진 사본 만들기 (원본은 그대로) |
 | `python -m imjr refs-upload` | 기준 사진을 비공개 저장소에 등록 |
 | `python -m imjr ingest <작업> 영상.mp4 --credits 20` | PixVerse에서 만든 영상 등록 |
+| `python -m imjr keys` | 키를 한 번에 등록 |
 | `python -m imjr doctor` | 연결 점검 |
 | `python -m pytest` | 테스트 |
 
