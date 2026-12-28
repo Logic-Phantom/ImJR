@@ -138,7 +138,7 @@ def message(job: dict, storage) -> tuple[str, str]:
     if job["final_object_key"]:
         lines += [f"**영상(본인만 열림):** {storage.link(job['final_object_key'])}", ""]
         lines += ["1. 틱톡 앱 알림함에서 초안을 엽니다." if job["status"] == st.SENT else "1. 휴대폰에서 위 링크를 열어 영상을 내려받고 틱톡에 올립니다.",
-                  "2. 아래 문구를 붙여 넣습니다.", "3. 게시 화면의 더 보기에서 **AI 생성 콘텐츠** 표시를 켭니다.", "4. 게시한 뒤 이 이슈를 닫으면 '게시함'으로 기록됩니다.", "",
+                  "2. 아래 문구를 붙여 넣습니다.", "3. 게시 화면의 더 보기에서 **AI 생성 콘텐츠** 표시를 켭니다.", f"4. 추천 게시 시각은 **{cfg()['delivery']['post_time']}** 입니다 (다른 채널과 겹치지 않는 시간).", "5. 게시한 뒤 이 이슈를 닫으면 '게시함'으로 기록됩니다.", "",
                   "```text", prompts.caption(job["metadata"]), "```"]
     ident = (job["checks"].get("video") or job["shots"][0]["review"] or {}).get("identity")
     lines += ["", f"작업 {job['id']} · 원본 {job['source_resolution'] or '-'} → 최종 {job['final_resolution'] or '-'} · 닮음 {ident if ident is not None else '심사 못 함'}"]

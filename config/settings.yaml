@@ -36,7 +36,8 @@ budget:
   videos_per_kst_day: 1
 
 review:
-  models: ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]   # 무료 등급 (기존 자동화와 같은 목록)
+  # 무료 한도는 모델마다 따로 센다. 다른 자동화가 3.8-flash를 먼저 쓰므로 여기서는 lite부터 쓴다
+  models: ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash"]
   max_calls: 8                     # 한 실행의 상한 (대체 모델 호출 포함)
   frames: 8
   identity_min: 70                 # 조랭이와 닮은 정도 (0~100)
@@ -53,4 +54,4 @@ media:
 
 delivery:
   github_repo: "Logic-Phantom/ImJR"
-  timezone: "Asia/Seoul"
+  post_time: "20:30"               # 추천 게시 시각(KST). 다른 채널은 06:40~07:10에 게시하고 19:33~20:04에 백업 실행이 돈다

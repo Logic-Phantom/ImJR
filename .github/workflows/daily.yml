@@ -1,14 +1,16 @@
 name: daily
-# PC와 상관없이 GitHub 서버에서 돈다. 예약은 몇 시간까지 늦을 수 있어 백업 시간을 둔다.
+# PC와 상관없이 GitHub 서버에서 돈다.
+# 이 계정의 예약은 실제로 3~8시간 늦게 돈다 (2026-12-25~28 실측: 09:10 → 14:30~15:06, 12:00 → 18:30~18:58, 12:40 → 19:34~20:04).
+# 그래서 저녁 8시 30분 게시에 맞추려고 오전에 예약한다. 09:00 이후여야 Cloudflare 하루 한도(09:00 KST 초기화)가 새로 시작된다.
 # 이미 끝났으면 건너뛰고, 중간에 멈췄으면 그 자리에서 이어 간다.
 run-name: "daily · ${{ inputs.mode || 'today' }} · ${{ github.event_name }}"
 on:
   schedule:
-    - cron: "10 14 * * *"
+    - cron: "10 9 * * *"
       timezone: "Asia/Seoul"
-    - cron: "10 16 * * *"
+    - cron: "20 10 * * *"
       timezone: "Asia/Seoul"
-    - cron: "40 18 * * *"
+    - cron: "40 11 * * *"
       timezone: "Asia/Seoul"
   workflow_dispatch:
     inputs:
