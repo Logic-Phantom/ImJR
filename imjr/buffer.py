@@ -61,13 +61,21 @@ def channel(http) -> tuple[str, dict]:
     return org, c
 
 
-def slot(t: datetime) -> datetime | None:
-    """게시 시각. 오늘 게시 시각 전이면 그 시각, 지났지만 밤 10시 30분 전이면 바로(None), 더 늦으면 내일 그 시각."""
+def label(t: datetime) -> str:
+    return f"{t:%m월 %d일 %H:%M}"
+
+
+def slot(t: datetime, taken=()) -> datetime | None:
+    """게시 시각. 오늘 게시 시각 전이면 그 시각, 한 시간 안쪽으로 늦었으면 바로(None), 더 늦으면 내일 그 시각. 이미 예약이 있는 날(taken)은 건너뛴다."""
     h, m = map(int, cfg()["delivery"]["post_time"].split(":"))
     due = t.astimezone(KST).replace(hour=h, minute=m, second=0, microsecond=0)
-    if t < due - timedelta(minutes=5):
-        return due
-    return None if t < due + timedelta(hours=2) else due + timedelta(days=1)
+    if t >= due - timedelta(minutes=5):
+        if t < due + timedelta(hours=1) and label(due) not in taken:
+            return None
+        due += timedelta(days=1)
+    while label(due) in taken:
+        due += timedelta(days=1)
+    return due
 
 
 def _upload(http, video: Path, org: str) -> str:
@@ -89,7 +97,7 @@ CREATE = """mutation($input: CreatePostInput!) { createPost(input: $input) {
   __typename ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }"""
 
 
-def schedule(video: Path, text: str, transport=None) -> tuple[str, str | None]:
+def schedule(video: Path, text: str, taken=(), transport=None) -> tuple[str, str | None]:
     """영상을 올리고 게시를 예약한다. (게시물 ID, 예약 시각 또는 None=바로 게시)"""
     with httpx.Client(timeout=180, transport=transport) as http:
         try:
@@ -97,7 +105,7 @@ def schedule(video: Path, text: str, transport=None) -> tuple[str, str | None]:
             asset = _upload(http, video, org)
         except httpx.HTTPError as e:                    # 아직 게시물을 만들기 전이라 다음에 다시 해도 안전하다
             raise Deferred(f"Buffer 연결 실패 ({type(e).__name__})", "buffer_unavailable") from e
-        due = slot(now())
+        due = slot(now(), taken)
         body = {"channelId": ch["id"], "text": text, "schedulingType": "automatic", "mode": "customScheduled" if due else "shareNow", "aiAssisted": True,
                 "assets": [{"video": {"id": asset, "metadata": {"thumbnailOffset": 1000}}}], "metadata": {"tiktok": {"isAiGenerated": True}}}
         if due:
@@ -112,7 +120,7 @@ def schedule(video: Path, text: str, transport=None) -> tuple[str, str | None]:
             raise
         if d["__typename"] != "PostActionSuccess":
             raise Blocked(f"Buffer가 예약을 거절했습니다: {str(d.get('message'))[:160]}", "buffer_rejected")
-        return d["post"]["id"], f"{due:%m월 %d일 %H:%M}" if due else None
+        return d["post"]["id"], label(due) if due else None
 
 
 def status(post_id: str, transport=None) -> tuple[str, str | None]:

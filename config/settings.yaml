@@ -54,4 +54,4 @@ media:
 
 delivery:
   github_repo: "Logic-Phantom/ImJR"
-  post_time: "20:30"               # 추천 게시 시각(KST). 다른 채널은 06:40~07:10에 게시하고 19:33~20:04에 백업 실행이 돈다
+  post_time: "07:30"               # 게시 시각(KST). 다른 채널이 06:40~07:10에 게시한 다음이고, 아침 8시 점검보다 앞선다

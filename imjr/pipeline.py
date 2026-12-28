@@ -164,7 +164,8 @@ def deliver(state, job: dict, storage) -> None:
     if job["status"] == st.READY and env("TIKTOK_DELIVERY", "manual") == "buffer" and not flag("DRY_RUN", False) and not job.get("tiktok_sent"):
         state.update(job, tiktok_sent="SENDING")            # 보내는 중에 끊겨도 두 번 올리지 않는다
         try:
-            pid, at = buffer.schedule(storage.get(job["final_object_key"]), prompts.caption(job["metadata"]))
+            taken = {j["post_at"] for j in state.jobs if j.get("post_at")}      # 하루에 하나씩만 올린다
+            pid, at = buffer.schedule(storage.get(job["final_object_key"]), prompts.caption(job["metadata"]), taken)
             state.update(job, status=st.SENT, delivery="buffer", tiktok_sent=pid, post_at=at, error_message=None, error_code=None)
             state.record(job, "SCHEDULED")
             log(f"틱톡 자동 게시 예약: {at or '바로 게시'}")

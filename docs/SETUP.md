@@ -58,7 +58,7 @@ gh workflow run daily.yml -R Logic-Phantom/ImJR -f mode=today
 gh variable set TIKTOK_DELIVERY --body buffer -R Logic-Phantom/ImJR
 ```
 
-검수를 통과한 영상만 저녁 8시 30분에 올라갑니다. 보류된 영상은 올라가지 않고, `approve`로 승인하면 게시됩니다. Buffer에 틱톡 채널이 두 개 이상이면 Variable `BUFFER_TIKTOK_NAME`에 조랭이 계정 이름을 적습니다.
+검수를 통과한 영상만 다음 날 아침 7시 30분에 올라갑니다. 보류된 영상은 올라가지 않고, `approve`로 승인하면 게시됩니다. Buffer에 틱톡 채널이 두 개 이상이면 Variable `BUFFER_TIKTOK_NAME`에 조랭이 계정 이름을 적습니다.
 
 ## 6. 휴대폰 알림
 

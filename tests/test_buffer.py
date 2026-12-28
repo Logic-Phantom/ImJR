@@ -33,25 +33,32 @@ class Server:
 def go(monkeypatch, tmp_path):
     monkeypatch.setenv("BUFFER_API_KEY", "buf-test-key-0123456789")
     v = tmp_path / "master.mp4"; v.write_bytes(b"video" * 100)
-    def run(server, at=(17, 0)):
+    def run(server, at=(17, 0), taken=()):
         monkeypatch.setattr(buffer, "now", lambda: datetime(2026, 12, 29, *at, tzinfo=KST))
-        return buffer.schedule(v, "문구", httpx.MockTransport(server))
+        return buffer.schedule(v, "문구", taken, httpx.MockTransport(server))
     return run
 
 
 def test_scheduled_public_with_ai_label(go):
     s = Server()
-    assert go(s) == ("p1", "12월 29일 20:30")
+    assert go(s) == ("p1", "12월 30일 07:30")
     p = s.posts[0]
-    assert p["channelId"] == "c1" and p["mode"] == "customScheduled" and p["schedulingType"] == "automatic" and p["dueAt"] == "2026-12-29T11:30:00.000Z"
+    assert p["channelId"] == "c1" and p["mode"] == "customScheduled" and p["schedulingType"] == "automatic" and p["dueAt"] == "2026-12-29T22:30:00.000Z"
     assert p["metadata"]["tiktok"]["isAiGenerated"] is True and p["assets"][0]["video"]["id"] == "asset1" and p["text"] == "문구"
     assert base64.b64decode(s.meta["organizationId"]) == b"o1" and base64.b64decode(s.meta["filename"]) == b"master.mp4"
 
 
-@pytest.mark.parametrize("at,mode,due", [((20, 28), "shareNow", None), ((21, 0), "shareNow", None), ((23, 50), "customScheduled", "2026-12-30T11:30:00.000Z")])
-def test_late_video_is_not_posted_at_night(go, at, mode, due):
+@pytest.mark.parametrize("at,mode,due", [((6, 0), "customScheduled", "2026-12-28T22:30:00.000Z"), ((7, 28), "shareNow", None), ((8, 20), "shareNow", None),
+                                         ((9, 15), "customScheduled", "2026-12-29T22:30:00.000Z"), ((23, 50), "customScheduled", "2026-12-29T22:30:00.000Z")])
+def test_video_is_posted_only_in_the_morning(go, at, mode, due):
     s = Server(); go(s, at)
     assert s.posts[0]["mode"] == mode and s.posts[0].get("dueAt") == due
+
+
+@pytest.mark.parametrize("at,taken,want", [((17, 0), {"12월 30일 07:30"}, "12월 31일 07:30"), ((7, 40), {"12월 29일 07:30"}, "12월 30일 07:30"),
+                                            ((6, 0), {"12월 29일 07:30", "12월 30일 07:30"}, "12월 31일 07:30")])
+def test_one_post_per_day(go, at, taken, want):
+    assert go(Server(), at, taken)[1] == want
 
 
 @pytest.mark.parametrize("channels", [[], [{"id": "a", "name": "one", "service": "tiktok"}, {"id": "b", "name": "two", "service": "tiktok"}], [{"id": "a", "name": "one", "service": "tiktok", "isDisconnected": True}]])
@@ -77,7 +84,7 @@ def test_errors(go, server, error):
 
 def buffered(monkeypatch, result):
     calls = []
-    def fake(video, text):
+    def fake(video, text, taken=()):
         calls.append(text)
         if isinstance(result, Exception): raise result
         return result
@@ -86,18 +93,18 @@ def buffered(monkeypatch, result):
 
 
 def test_good_video_is_scheduled_once(world, state, storage, monkeypatch):
-    calls = buffered(monkeypatch, ("p1", "12월 29일 20:30")); now_state = ["scheduled", None]
+    calls = buffered(monkeypatch, ("p1", "12월 30일 07:30")); now_state = ["scheduled", None]
     monkeypatch.setattr(buffer, "status", lambda i: tuple(now_state))
     j = pipeline.daily(state, storage); pipeline.daily(state, storage)
     title, body = world.calls["issue"][0]
-    assert j["status"] == st.SENT and len(calls) == 1 and prompts.AI_NOTE in calls[0] and "자동 게시 예약" in title and "20:30" in body and len(world.calls["issue"]) == 1
+    assert j["status"] == st.SENT and len(calls) == 1 and prompts.AI_NOTE in calls[0] and "자동 게시 예약" in title and "07:30" in body and len(world.calls["issue"]) == 1
     now_state[:] = ["sent", "https://www.tiktok.com/x"]; pipeline.daily(state, storage)
     assert state.job(j["id"])["status"] == st.POSTED and state.history[0]["publish_status"] == st.POSTED and len(calls) == 1
 
 
 @pytest.mark.parametrize("result", ["error", "gone", "unknown"])
 def test_after_schedule(world, state, storage, monkeypatch, result):
-    calls = buffered(monkeypatch, ("p1", "12월 29일 20:30"))
+    calls = buffered(monkeypatch, ("p1", "12월 30일 07:30"))
     def status(i):
         if result == "unknown": raise Blocked("권한", "buffer_no_access")
         return result, "틱톡이 거절함"
@@ -122,6 +129,6 @@ def test_held_video_is_never_posted(world, state, storage, monkeypatch):
 
 def test_video_made_before_connecting_is_scheduled(world, state, storage, monkeypatch):
     j = pipeline.daily(state, storage); assert j["status"] == st.READY and j["notified"]
-    calls = buffered(monkeypatch, ("p1", "12월 29일 20:30")); monkeypatch.setattr(buffer, "status", lambda i: ("scheduled", None))
+    calls = buffered(monkeypatch, ("p1", "12월 30일 07:30")); monkeypatch.setattr(buffer, "status", lambda i: ("scheduled", None))
     pipeline.daily(state, storage); pipeline.daily(state, storage)
     assert state.job(j["id"])["status"] == st.SENT and len(calls) == 1 and world.calls["video"] == len(j["shots"])
