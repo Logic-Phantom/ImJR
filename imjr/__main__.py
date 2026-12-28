@@ -66,7 +66,7 @@ def main() -> int:
         if a.cmd == "doctor":
             return doctor()
         if a.cmd == "keys":
-            return keys.setup()
+            return keys.run()
         state = st.State()
         if a.cmd == "plan":
             t = now(); p = planner.plan(state, t, f"{t:%Y%m%d}-01", a.type); b = prompts.build(p)

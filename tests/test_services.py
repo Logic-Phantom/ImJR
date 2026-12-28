@@ -1,6 +1,7 @@
 """외부 서비스 규격: 가짜 서버로 요청 모양과 오류 처리를 확인한다."""
 import base64, io, json, types
-import httpx, pytest
+import httpx
+import pytest, pytest
 from cryptography.fernet import Fernet
 from PIL import Image
 from imjr import keys, notify, providers, refs, review, tiktok
@@ -170,11 +171,33 @@ def test_issue_state(monkeypatch):
 def test_keys_saved_only_when_accepted(monkeypatch, tmp_path, capsys):
     (tmp_path / ".env.example").write_text("HF_TOKEN=\nGEMINI_API_KEY=\n", encoding="utf8")
     monkeypatch.setattr(keys, "ROOT", tmp_path)
-    typed, sent = iter(["\x16hf_goodvalue123 ", "bad-key-456", ""]), []
+    good, refused = "hf_" + "a1B2" * 8, "AIza" + "x9_-" * 9
+    typed, sent, asked = iter([f"\x16{good} ", refused, ""]), [], []
     monkeypatch.setattr(keys.getpass, "getpass", lambda p: next(typed))
-    monkeypatch.setattr(keys.httpx, "get", lambda u, headers, timeout: httpx.Response(200 if "huggingface" in u else 400))
+    monkeypatch.setattr(keys.httpx, "get", lambda u, headers, timeout: asked.append(u) or httpx.Response(200 if "huggingface" in u else 400))
     monkeypatch.setattr(keys.subprocess, "run", lambda a, **k: sent.append((a, k["input"])) or types.SimpleNamespace(returncode=0))
     assert keys.setup() == 1
     text, out = (tmp_path / ".env").read_text(encoding="utf8"), capsys.readouterr().out
-    assert "HF_TOKEN=hf_goodvalue123\n" in text and "bad-key" not in text and [s[1] for s in sent] == ["hf_goodvalue123"]
-    assert "hf_goodvalue123" not in str(sent[0][0]) and "goodvalue" not in out and "bad-key" not in out
+    assert f"HF_TOKEN={good}\n" in text and refused not in text and [s[1] for s in sent] == [good]
+    assert good not in str(sent[0][0]) and good not in out and refused not in out and len(asked) == 2
+
+
+@pytest.mark.parametrize("name,raw", [("HF_TOKEN", "개인 메모 내용"), ("HF_TOKEN", "AIza" + "x" * 35), ("GEMINI_API_KEY", "hf_" + "a" * 34),
+                                      ("CLOUDFLARE_API_TOKEN", "hf_" + "a" * 34), ("CLOUDFLARE_API_TOKEN", "가" * 45), ("HF_TOKEN", "")])
+def test_wrong_clipboard_never_leaves_pc(monkeypatch, name, raw):
+    def fail(*a, **k):
+        raise AssertionError("보내거나 저장하면 안 된다")
+    monkeypatch.setattr(keys.httpx, "get", fail); monkeypatch.setattr(keys, "save", fail)
+    ok, msg = keys.accept(name, raw)
+    assert not ok and (not raw or raw not in msg)
+
+
+def test_github_save_retries_and_hides_value(monkeypatch, tmp_path):
+    (tmp_path / ".env.example").write_text("HF_TOKEN=\n", encoding="utf8")
+    monkeypatch.setattr(keys, "ROOT", tmp_path); monkeypatch.setattr(keys.time, "sleep", lambda s: None)
+    value, codes = "hf_" + "a1B2" * 8, iter([1, 0, 1, 1, 1])
+    monkeypatch.setattr(keys.subprocess, "run", lambda a, **k: types.SimpleNamespace(returncode=next(codes), stderr=f"HTTP 500 {value}", stdout=""))
+    keys.save("HF_TOKEN", value)
+    with pytest.raises(keys.Blocked) as e:
+        keys.save("HF_TOKEN", value)
+    assert "HTTP 500" in str(e.value) and value not in str(e.value)

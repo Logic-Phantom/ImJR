@@ -12,7 +12,7 @@
 
 ## 2. 키 등록
 
-한 번에 하나씩 묻습니다. 값은 화면에 보이지 않고, 이 폴더의 `.env`(커밋 제외)와 GitHub Secrets에만 저장됩니다.
+창이 뜨면 키를 복사하고 같은 줄의 버튼을 누릅니다. 값은 화면에 보이지 않고, 이 폴더의 `.env`(커밋 제외)와 GitHub Secrets에만 저장됩니다. GitHub에 저장하지 못했다고 나오면 `gh auth login`으로 로그인한 뒤 다시 실행합니다.
 
 ```powershell
 .venv\Scripts\python -m imjr keys
