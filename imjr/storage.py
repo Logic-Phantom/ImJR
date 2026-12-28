@@ -1,0 +1,72 @@
+"""조랭이 사진과 영상을 두는 곳. Hugging Face 비공개 데이터셋(무료 100GB)을 쓰고, 테스트에서는 폴더를 쓴다."""
+from __future__ import annotations
+import shutil
+from pathlib import Path
+from .core import WORK, Blocked, Deferred, cfg, env
+
+
+class LocalStorage:
+    def __init__(self, root: Path):
+        self.root = Path(root)
+
+    def exists(self, key: str) -> bool:
+        return (self.root / key).exists()
+
+    def put(self, src: Path, key: str) -> str:
+        (self.root / key).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, self.root / key)
+        return key
+
+    def get(self, key: str) -> Path:
+        if not self.exists(key):
+            raise Blocked(f"저장소에 파일이 없습니다: {key}", "storage_missing")
+        return self.root / key
+
+    def link(self, key: str) -> str:
+        return str(self.root / key)
+
+
+class HFStorage:
+    def __init__(self, repo_id: str | None = None, api=None):
+        self.repo = repo_id or cfg()["storage"]["repo_id"]
+        if api is None:
+            from huggingface_hub import HfApi
+            if not env("HF_TOKEN"):
+                raise Blocked("HF_TOKEN이 없습니다", "no_hf_token")
+            api = HfApi(token=env("HF_TOKEN"))
+        self.api = api
+        if "/" not in self.repo:                       # 계정 이름은 공개 저장소에 적지 않고 토큰에서 알아낸다
+            self.repo = f"{self._call(self.api.whoami)['name']}/{self.repo}"
+        info = self._call(lambda: self.api.repo_info(self.repo, repo_type="dataset"))
+        if not info.private:
+            raise Blocked(f"{self.repo} 데이터셋이 공개 상태입니다. 비공개로 바꾸기 전에는 사진을 올리지 않습니다.", "storage_public")
+
+    def _call(self, fn):
+        from huggingface_hub.errors import HfHubHTTPError, RepositoryNotFoundError
+        try:
+            return fn()
+        except RepositoryNotFoundError as e:
+            raise Blocked(f"{self.repo} 데이터셋이 없거나 권한이 없습니다", "storage_no_access") from e
+        except HfHubHTTPError as e:
+            code = getattr(e.response, "status_code", 0)
+            if code in (401, 403):
+                raise Blocked(f"저장소 권한 없음 ({code})", "storage_no_access") from e
+            raise Deferred(f"저장소 일시 오류 ({code})", "storage_unavailable") from e
+        except (OSError, TimeoutError) as e:
+            raise Deferred(f"저장소 연결 실패 ({type(e).__name__})", "storage_unavailable") from e
+
+    def exists(self, key: str) -> bool:
+        return self._call(lambda: self.api.file_exists(self.repo, key, repo_type="dataset"))
+
+    def put(self, src: Path, key: str) -> str:
+        self._call(lambda: self.api.upload_file(path_or_fileobj=str(src), path_in_repo=key, repo_id=self.repo, repo_type="dataset", commit_message=f"add {key}"))
+        return key
+
+    def get(self, key: str) -> Path:
+        if not self.exists(key):
+            raise Blocked(f"저장소에 파일이 없습니다: {key}", "storage_missing")
+        return Path(self._call(lambda: self.api.hf_hub_download(self.repo, key, repo_type="dataset", local_dir=WORK / "hf")))
+
+    def link(self, key: str) -> str:
+        """로그인한 본인만 열리는 주소."""
+        return f"https://huggingface.co/datasets/{self.repo}/blob/main/{key}"

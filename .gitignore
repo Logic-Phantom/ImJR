@@ -1,0 +1,16 @@
+.env
+.venv/
+.state/
+work/
+# 조랭이 사진·영상은 저장소에 올리지 않는다 (비공개 HF 데이터셋에만 저장)
+assets/
+*.mp4
+*.mov
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.wav
+__pycache__/
+.pytest_cache/
+*.pyc

@@ -1,0 +1,17 @@
+# 사진에서 눈으로 확인한 특징만 적는다. 품종은 확인되지 않아 적지 않는다.
+id: jorangi
+name: "조랭이"
+name_en: "Jorangi"
+identity_en: >-
+  a very small fluffy puppy with long, soft, slightly messy cream-white fur,
+  folded drop ears covered in long feathery fur with a pale apricot tint,
+  large round dark eyes, a black nose, a very short muzzle with a smudge of dark charcoal-grey fur
+  around the nose and mouth, a slight underbite, a fluffy plumed tail and a compact little body
+identity_ko: "크림빛 흰색의 길고 복슬복슬한 털, 살구빛이 도는 접힌 귀, 크고 둥근 검은 눈, 짧은 주둥이 둘레의 짙은 회색 털, 풍성한 꼬리, 작은 체구"
+# 사용자가 준 원본(변경 금지)에서 강아지만 잘라 낸 사본. 비공개 저장소의 refs/jorangi/ 에 있다
+refs:
+  - {id: face, file: face.jpg, source: KakaoTalk_261228_141336_141.jpeg, view: "정면 얼굴", visible: [face, chest]}
+  - {id: sit, file: sit.jpg, source: KakaoTalk_261228_141334_21.jpeg, view: "앉은 전신, 3/4 방향", visible: [face, body, legs]}
+  - {id: front, file: front.jpg, source: KakaoTalk_261228_141334_01.jpeg, view: "얼굴 가까이", visible: [face]}
+  - {id: lie, file: lie.jpg, source: KakaoTalk_261228_141334_11.jpeg, view: "엎드린 전신", visible: [face, body, legs, tail]}
+use: {dance: [face, sit, lie], cooking: [face, sit, front]}

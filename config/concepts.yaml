@@ -1,0 +1,111 @@
+# 콘셉트 = 무엇을 하는가. 장소·의상·카메라·빛·마무리는 아래 공통 목록에서 골라 조합한다.
+# 스타일 기준(2026-12-28 사용자 참고 영상): 밝은 베이지 톤 실내, 두 발로 선 전신, 활짝 웃는 얼굴. 요리는 준비 → 만들기 → 완성 3장면.
+# 규칙: 춤은 동작 최대 3개, 요리는 장면마다 동작 1개. 칼·불·뜨거운 기름 금지. 개에게 해로운 식재료(초콜릿, 포도, 양파, 마늘 등) 금지.
+dance:
+  - {id: living_room, ko: "거실 신나는 댄스", en: "happy living room dance", mood: happy, bpm: 112, envs: [living_beige, living_white, living_evening],
+     moves: ["raises one front paw high and then the other in turn", "sways its hips from side to side"], moves_ko: "앞발을 번갈아 높이 들며 엉덩이 흔들기",
+     captions: ["퇴근하고 문 열었더니 이러고 있음", "오늘 기분 최고인 조랭이"], tags: ["#강아지댄스", "#dancingdog"]}
+  - {id: disco, ko: "디스코 댄스", en: "cute disco dance", mood: disco, bpm: 118, envs: [living_evening, studio],
+     moves: ["points one front paw up to the side and brings it back down to its chest", "bobs its head to the beat"], moves_ko: "앞발로 하늘 찌르기와 고개 까딱이기",
+     captions: ["디스코 시대에 태어났어야 할 강아지", "앞발 찌르기 하나는 자신 있음"], tags: ["#디스코강아지", "#discodog"]}
+  - {id: hiphop, ko: "힙합 바운스", en: "relaxed hip hop bounce", mood: hiphop, bpm: 92, envs: [living_white, studio],
+     moves: ["bounces softly on its hind legs while rolling its front paws in front of its chest", "nods its head"], moves_ko: "무릎 바운스와 앞발 굴리기",
+     captions: ["작은 몸에 큰 바이브", "고개만 끄덕여도 힙한 편"], tags: ["#힙합강아지", "#hiphopdog"]}
+  - {id: original_pop, ko: "오리지널 팝 댄스", en: "original playful pop dance", mood: pop, bpm: 122, envs: [living_beige, studio],
+     moves: ["taps its front paws together in front of its chest and opens them wide", "takes a tiny step to the side"], moves_ko: "앞발 모았다 벌리기와 작은 옆걸음",
+     captions: ["데뷔 준비 중인 연습생 조랭이", "센터는 정해져 있었다"], tags: ["#연습생강아지", "#puppydance"]}
+  - {id: paw_wave, ko: "앞발 인사 댄스", en: "funny paw wave dance", mood: happy, bpm: 108, envs: [living_white, living_beige, garden],
+     moves: ["waves one raised front paw at the camera while the other stays at its chest", "leans its body to one side"], moves_ko: "한쪽 앞발 흔들며 몸 기울이기",
+     captions: ["안녕하세요, 조랭이예요", "인사성 하나는 타고났어요"], tags: ["#강아지인사", "#pawwave"]}
+  - {id: slow, ko: "느린 리듬 댄스", en: "slow rhythm dance", mood: slow, bpm: 78, envs: [living_evening, bedroom],
+     moves: ["sways slowly from side to side with its front paws resting on its chest"], moves_ko: "앞발을 가슴에 모으고 천천히 흔들기",
+     captions: ["분위기에 취한 조랭이", "밤 열 시의 조랭이"], tags: ["#감성강아지", "#slowdance"]}
+  - {id: two_step, ko: "투스텝 댄스", en: "simple two-step dance", mood: pop, bpm: 104, envs: [living_beige, garden],
+     moves: ["takes a small step left and a small step right on its hind legs", "swings its front paws with each step"], moves_ko: "좌우로 한 걸음씩 옮기며 앞발 흔들기",
+     captions: ["왼발 오른발, 완벽합니다", "산책 나가기 1분 전"], tags: ["#투스텝", "#twostep"]}
+  - {id: arms_wide, ko: "만세 댄스", en: "arms wide happy dance", mood: happy, bpm: 110, envs: [living_white, living_beige],
+     moves: ["spreads both front paws wide open and closes them again", "sways happily"], moves_ko: "두 앞발을 활짝 벌렸다 모으기",
+     captions: ["간식 소리를 들은 강아지", "기쁨을 숨기지 못하는 편"], tags: ["#행복한강아지", "#happydog"]}
+  - {id: kitchen_beat, ko: "주방 비트 댄스", en: "kitchen beat dance", mood: hiphop, bpm: 98, envs: [kitchen_floor],
+     moves: ["bobs its whole body to the beat", "pats the air with its front paws one after the other"], moves_ko: "몸 전체로 박자 타며 앞발 구르기",
+     captions: ["밥 짓는 소리에도 춤추는 강아지", "주방은 원래 무대다"], tags: ["#주방댄스", "#kitchendance"]}
+  - {id: spotlight, ko: "스포트라이트 무대", en: "spotlight dance performance", mood: disco, bpm: 116, envs: [stage],
+     moves: ["opens its front paws wide and lifts one of them up", "sways to the beat"], moves_ko: "앞발을 벌렸다 한쪽을 들어 올리기",
+     captions: ["오늘 무대의 주인공", "앙코르는 간식으로 받습니다"], tags: ["#무대체질", "#spotlight"]}
+# steps: 준비 → 만들기 → 완성. scene = 정지 화면에 보일 것, move = 움직임
+cooking:
+  - {id: pancake, ko: "팬케이크 만들기", en: "making pancakes", mood: cozy, bpm: 92, captions: ["주말 아침은 조랭이가 책임집니다", "반죽만 30분째 젓는 중"], tags: ["#팬케이크", "#dogchef"], steps: [
+      {scene: "a clear glass bowl of pancake batter, one front paw resting on a wooden spoon in the bowl", move: "slowly stirs the batter with the wooden spoon", ko: "반죽 젓기"},
+      {scene: "a white plate with one plain pancake and a small bowl of blueberries", move: "gently pushes a blueberry onto the pancake with its front paw", ko: "블루베리 올리기"},
+      {scene: "a finished stack of fluffy golden pancakes with blueberries on a white plate", move: "sways proudly beside the plate", ko: "완성"}]}
+  - {id: bone_cookies, ko: "뼈다귀 쿠키 굽기", en: "baking bone-shaped cookies", mood: playful, bpm: 104, captions: ["완성된 쿠키를 보는 눈빛", "냄새만 맡겠다고 약속했어요"], tags: ["#홈베이킹", "#bakingdog"], steps: [
+      {scene: "a clear glass bowl of pale cookie dough, one front paw resting on a wooden spoon in the bowl, flour dusted on the counter", move: "slowly stirs the dough with the wooden spoon", ko: "반죽 섞기"},
+      {scene: "a round ball of smooth dough on the floured counter with one front paw on top of it", move: "presses the soft dough down with its front paw", ko: "반죽 누르기"},
+      {scene: "a cooled baking tray of golden bone-shaped and paw-shaped cookies", move: "sways happily behind the tray", ko: "완성"}]}
+  - {id: cookie_dough, ko: "귀리 쿠키 반죽", en: "mixing oat cookie dough", mood: cozy, bpm: 96, captions: ["꾹꾹이 전문가의 쿠키 반죽", "밀가루는 코에도 묻히는 것"], tags: ["#쿠키만들기", "#cookiedough"], steps: [
+      {scene: "a glass bowl of flour and oats", move: "sprinkles a little flour into the bowl with its raised front paw", ko: "밀가루 뿌리기"},
+      {scene: "soft oat dough on the floured counter with both front paws on it", move: "kneads the dough gently with both front paws", ko: "반죽 주무르기"},
+      {scene: "a white plate of round golden oat cookies", move: "leans in to smell the cookies", ko: "완성"}]}
+  - {id: mini_pizza, ko: "미니 피자 만들기", en: "preparing a mini pizza", mood: playful, bpm: 106, captions: ["치즈는 많을수록 좋다는 철학", "조랭이네 피자집 오픈"], tags: ["#미니피자", "#pizzadog"], steps: [
+      {scene: "a small round of pizza dough on the floured counter with both front paws on it", move: "pats the dough flat with both front paws", ko: "도우 펴기"},
+      {scene: "a small pizza base with grated cheese and little cubes of bell pepper in bowls", move: "drops grated cheese over the pizza with its raised front paw", ko: "치즈 뿌리기"},
+      {scene: "a finished small golden pizza with melted cheese on a wooden board", move: "sways proudly behind the pizza", ko: "완성"}]}
+  - {id: sandwich, ko: "샌드위치 만들기", en: "making a sandwich", mood: playful, bpm: 102, captions: ["마무리는 발도장", "소풍 도시락 준비하는 강아지"], tags: ["#샌드위치", "#picnicdog"], steps: [
+      {scene: "two slices of soft bread, lettuce and cucumber slices on a wooden board", move: "nudges a lettuce leaf onto the bread with its front paw", ko: "재료 올리기"},
+      {scene: "a filled sandwich on a wooden board with one front paw resting on the top slice", move: "presses the top slice of bread down softly", ko: "꾹 누르기"},
+      {scene: "neat small sandwiches on a white plate", move: "tips its head from side to side beside the plate", ko: "완성"}]}
+  - {id: salad, ko: "샐러드 만들기", en: "mixing a salad", mood: fresh, bpm: 108, captions: ["내일부터 다이어트하는 조랭이", "당근은 제가 먼저 확인했습니다"], tags: ["#샐러드", "#saladdog"], steps: [
+      {scene: "a clear glass bowl of lettuce with small bowls of cucumber and carrot slices beside it", move: "nudges carrot slices into the bowl with its front paw", ko: "채소 넣기"},
+      {scene: "a glass bowl of mixed salad, one front paw resting on a wooden spoon in the bowl", move: "tosses the salad slowly with the wooden spoon", ko: "섞기"},
+      {scene: "a colourful fresh salad in a white bowl", move: "sways happily behind the bowl", ko: "완성"}]}
+  - {id: cake, ko: "딸기 케이크 꾸미기", en: "decorating a strawberry cake", mood: playful, bpm: 104, captions: ["딸기 위치에 진심인 편", "오늘 생일인 사람 손 들어 주세요"], tags: ["#케이크만들기", "#cakedog"], steps: [
+      {scene: "a clear glass bowl of whipped cream, one front paw resting on a wooden spoon in the bowl", move: "stirs the cream slowly with the wooden spoon", ko: "크림 젓기"},
+      {scene: "a small round white cream cake and a bowl of fresh strawberries", move: "places a strawberry on the cake with its front paw", ko: "딸기 올리기"},
+      {scene: "a finished small cream cake topped with strawberries", move: "sways proudly behind the cake", ko: "완성"}]}
+  - {id: pasta, ko: "생파스타 만들기", en: "making fresh pasta", mood: cozy, bpm: 90, captions: ["면 상태 확인하는 셰프", "밀가루보다 하얀 강아지"], tags: ["#파스타", "#pastadog"], steps: [
+      {scene: "a ball of yellow pasta dough on the floured counter with both front paws on it", move: "kneads the dough gently with both front paws", ko: "반죽하기"},
+      {scene: "neat nests of fresh uncooked pasta on a floured wooden board", move: "pats one pasta nest softly with its front paw", ko: "면 토닥이기"},
+      {scene: "a white plate of pasta with a light cream sauce and a basil leaf", move: "leans in to smell the pasta", ko: "완성"}]}
+  - {id: strawberry_dessert, ko: "딸기 요거트 컵", en: "making a strawberry yogurt cup", mood: fresh, bpm: 110, captions: ["딸기 향에 멈춰 버린 셰프", "한 개만 먹겠다는 표정"], tags: ["#딸기디저트", "#strawberry"], steps: [
+      {scene: "a glass bowl of plain yogurt, one front paw resting on a wooden spoon in the bowl", move: "stirs the yogurt slowly with the wooden spoon", ko: "요거트 젓기"},
+      {scene: "a glass cup of yogurt with sliced strawberries beside it", move: "nudges a strawberry slice into the cup with its front paw", ko: "딸기 넣기"},
+      {scene: "a finished strawberry yogurt cup with layers", move: "tips its head from side to side beside the cup", ko: "완성"}]}
+  - {id: breakfast, ko: "아침 식사 준비", en: "preparing breakfast", mood: fresh, bpm: 100, captions: ["일어나세요, 아침 다 됐어요", "배달 말고 조랭이 밥상"], tags: ["#아침밥", "#breakfastdog"], steps: [
+      {scene: "a clear glass bowl of beaten egg, one front paw resting on a wooden spoon in the bowl", move: "stirs the egg slowly with the wooden spoon", ko: "달걀 젓기"},
+      {scene: "a white plate with toast and a small bowl of banana slices", move: "nudges a banana slice onto the toast with its front paw", ko: "바나나 올리기"},
+      {scene: "a breakfast plate with toast, scrambled egg and banana slices", move: "slides the plate a little toward the camera", ko: "완성"}]}
+
+envs:
+  living_beige: {ko: "베이지 톤 거실", en: "a bright modern living room in soft beige tones, a thick light rug on a wooden floor, a beige sofa, green potted plants and a warm glowing lamp behind"}
+  living_white: {ko: "햇살 드는 하얀 거실", en: "a bright airy living room with a cream sofa, sheer white curtains, a pale grey rug on a wooden floor and a green plant on a small wooden table behind"}
+  living_evening: {ko: "저녁 거실", en: "a cozy modern living room in the evening, a light rug on a wooden floor, a beige sofa and warm lamps behind"}
+  bedroom: {ko: "포근한 침실", en: "a bright cozy bedroom with a soft light rug, white bedding and a warm lamp behind"}
+  studio: {ko: "댄스 연습실", en: "a bright clean dance studio with a pale wooden floor and large windows behind"}
+  stage: {ko: "작은 무대", en: "a small real stage with a warm beige curtain and one soft spotlight"}
+  garden: {ko: "마당", en: "a small sunny garden with short grass and soft green plants behind"}
+  kitchen_floor: {ko: "주방 한가운데", en: "the floor of a bright modern cream kitchen with a small light rug, cabinets and green plants behind"}
+  kitchen_cream: {ko: "크림색 주방", en: "a bright modern cream kitchen with a wooden counter, open shelves with glass jars, steel canisters, green herbs and a window behind"}
+  kitchen_white: {ko: "하얀 주방", en: "a bright clean white kitchen with a pale stone counter, wooden shelves, green plants and a window behind"}
+  kitchen_warm: {ko: "따뜻한 저녁 주방", en: "a cozy modern beige kitchen with a wooden counter, warm shelf lights, glass jars and herbs behind"}
+cooking_envs: [kitchen_cream, kitchen_white, kitchen_warm]
+outfits:
+  dance:
+    - {ko: "옷 없이 자연 그대로", en: "no clothes"}
+    - {ko: "하늘색 반다나", en: "a small plain light blue bandana around its neck"}
+    - {ko: "크림색 반다나", en: "a small plain cream bandana around its neck"}
+  cooking:
+    - {ko: "발바닥 무늬 크림색 앞치마와 셰프 모자", en: "a cream apron with one simple black paw print on the chest and a tall puffy white chef hat"}
+    - {ko: "발바닥 무늬 하늘색 앞치마와 셰프 모자", en: "a pale blue apron with one simple white paw print on the chest and a tall puffy white chef hat"}
+    - {ko: "발바닥 무늬 연분홍 앞치마와 셰프 모자", en: "a pale pink apron with one simple white paw print on the chest and a tall puffy white chef hat"}
+cameras:
+  - {ko: "정면, 눈높이", en: "eye-level front view", move: "The camera is fixed on a tripod."}
+  - {ko: "살짝 낮은 각도", en: "slightly low angle front view", move: "The camera stays still."}
+  - {ko: "살짝 옆으로 선 정면", en: "eye-level front view from slightly to the side", move: "The camera is still with only a very subtle natural sway."}
+lights:
+  - {ko: "아침 햇살", en: "soft bright morning daylight"}
+  - {ko: "고른 자연광", en: "even bright natural daylight"}
+  - {ko: "자연광과 따뜻한 조명", en: "soft daylight mixed with warm lamp light"}
+endings:
+  - {ko: "카메라를 보고 활짝 웃으며 마무리", en: "then looks straight into the camera with a big happy open-mouth smile"}
+  - {ko: "고개를 갸웃하며 웃는 마무리", en: "then tilts its head at the camera, smiling with its tongue slightly out"}
+  - {ko: "눈을 감고 웃으며 마무리", en: "then closes its eyes for a moment in a blissful smile"}

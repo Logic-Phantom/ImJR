@@ -1,0 +1,56 @@
+# 비밀 값은 여기에 넣지 않는다. 환경 변수(.env / GitHub Secrets)로만 받는다.
+storage:
+  repo_id: "imjr-assets"           # HF_TOKEN 계정의 비공개 데이터셋. 공개 상태면 실행을 멈춘다
+
+selection:
+  ratio: {dance: 50, cooking: 50}  # 유형 비율
+  max_same_type_in_row: 2
+  combo_days: 30                   # 이 기간에 쓴 조합은 제외
+  concept_days: 6                  # 같은 콘셉트를 다시 쓰기까지의 간격
+
+keyframe:
+  order: [cloudflare_klein, hf_klein]   # 비밀 값이 있는 첫 공급자를 쓴다
+  candidates: {cloudflare_klein: 2, hf_klein: 1}   # 장면마다 만드는 후보 수
+  width: 768
+  height: 1328                     # 1MP 미만 = Cloudflare 최소 요금 구간. 영상 모델 입력(480x832)과 같은 비율
+  cloudflare: {model: "@cf/black-forest-labs/flux-2-klein-4b", neurons_first_mp: 104.20, neurons_input_mp: 21.48, input_max_px: 504}
+  hf: {space: "black-forest-labs/FLUX.2-klein-4B", reserve_seconds: 95}
+
+video:
+  space: "zerogpu-aoti/wan2-2-fp8da-aoti-faster"   # Wan 2.2 I2V A14B (Apache-2.0). 복제한 Space로 바꾸려면 이 값만 고친다
+  api_name: "/generate_video"
+  width: 480
+  height: 832
+  seconds: 5                       # 한 장면 영상 길이 (모델 최대 5초)
+  story_shots: 3                   # 요리: 준비 → 만들기 → 완성. 키프레임을 Cloudflare로 만들 수 있을 때만 (아니면 한 장면)
+  story_seconds: 3.5               # 요리 장면 하나의 길이. 3장면 예약 약 152초로 하루 상한 안
+  fps: 16
+  steps: 4
+  timeout_seconds: 420
+
+budget:
+  # 무료 계정 하루 300초의 80%. 첫 사용 24시간 뒤에 초기화되므로 최근 24시간 합계로 센다
+  gpu_seconds_per_24h: 240
+  gpu_reserve_factor: 1.5          # 2026-12-28 실측: 코드의 95초 예약이 142초로 청구됨
+  neurons_per_utc_day: 900         # 계정 무료 10,000 중 이 프로젝트 몫 (다른 자동화와 같은 계정)
+  videos_per_kst_day: 1
+
+review:
+  models: ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]   # 무료 등급 (기존 자동화와 같은 목록)
+  max_calls: 8                     # 한 실행의 상한 (대체 모델 호출 포함)
+  frames: 8
+  identity_min: 70                 # 조랭이와 닮은 정도 (0~100)
+
+media:
+  width: 1080
+  height: 1920
+  fps: 30
+  crf: 18
+  min_seconds: 2                   # 장면 하나 기준
+  max_seconds: 10
+  max_bytes: 47185920              # 45MB
+  thresholds: {black_luma: 16, freeze_diff: 0.35, cut_diff: 38, flicker_luma: 14, color_drift: 28}
+
+delivery:
+  github_repo: "Logic-Phantom/ImJR"
+  timezone: "Asia/Seoul"

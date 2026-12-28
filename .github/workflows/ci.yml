@@ -1,0 +1,23 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+      - name: 사진·영상이 섞이지 않았는지 확인
+        run: |
+          ! git ls-files | grep -iE '\.(jpe?g|png|webp|heic|mp4|mov|wav|env)$'
+      - run: python -m pytest -q      # 외부 서비스는 모두 가짜로 대신한다 (무료 쿼터 0 사용)

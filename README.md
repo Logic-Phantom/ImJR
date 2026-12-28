@@ -1,0 +1,113 @@
+# ImJR · 조랭이 AI 숏폼 자동화
+
+우리 집 강아지 조랭이의 실제 사진을 기준으로 **춤추는 영상**과 **요리하는 영상**을 매일 하나씩 만드는 틱톡용 자동화입니다. 무료 한도 안에서만 동작하고, GitHub 서버에서 돌기 때문에 PC를 꺼도 됩니다.
+
+## 하루에 일어나는 일
+
+1. 오후 2시 10분(KST)에 시작해 최근 30일과 겹치지 않는 장면을 고릅니다.
+2. 조랭이 사진을 참고해 장면 사진을 만들고, 닮았는지 심사합니다.
+3. 합격한 사진을 영상으로 만들고 음악과 화면 규격을 맞춥니다.
+4. 품질을 검사한 뒤 GitHub 이슈로 알립니다.
+5. **사람이 하는 일:** 휴대폰에서 영상을 보고 틱톡에 올린 뒤 이슈를 닫습니다.
+
+마지막 게시를 직접 누르는 이유는 틱톡이 개인용 자동 게시 앱을 승인하지 않기 때문입니다([근거](docs/PROMPT_REVIEW.md#틱톡)).
+
+## 현재 상태 (2026-12-28)
+
+| 항목 | 상태 |
+|---|---|
+| 기획, 프롬프트, 후처리, 검사, 알림 코드 | 구현 완료. 자동 테스트 77개 통과 (외부 서비스는 가짜로 대체) |
+| 무료 이미지 생성 | 조랭이 사진 2장으로 1회 성공 (16초) |
+| 무료 영상 생성 | 5초 영상 1회 성공 (57초, 480x832) |
+| 후처리 | 위 영상으로 1080x1920, 30fps 변환 성공 |
+| 참고 영상 스타일(밝은 거실 댄스, 3장면 요리) | 프롬프트에 반영. **실제 생성은 아직 안 해 봄** |
+| Gemini 심사, Cloudflare 이미지 생성, 비공개 저장소 | **실제 연결 전.** 키 등록 필요 |
+| 틱톡 초안함 전송 | 코드만 있음. **실제 연결 안 해 봄**, 기본 꺼짐 |
+
+설정 방법은 [docs/SETUP.md](docs/SETUP.md)에 있습니다.
+
+## 프로젝트 구조
+
+```text
+ImJR
+├─ .github/workflows/
+│  ├─ daily.yml              매일 제작 (예약 3회, 수동 실행)
+│  └─ ci.yml                 테스트, 사진·영상 혼입 검사
+├─ config/
+│  ├─ settings.yaml          비율, 무료 한도, 모델, 품질 기준
+│  ├─ concepts.yaml          댄스 10개, 요리 10개, 장소·의상·카메라·빛
+│  └─ pet_profile.yaml       조랭이 외형 설명과 기준 사진 목록
+├─ imjr/
+│  ├─ __main__.py            명령
+│  ├─ pipeline.py            하루 작업 흐름, 이어 하기
+│  ├─ planner.py             콘텐츠 고르기, 30일 중복 방지
+│  ├─ prompts.py             영어 프롬프트, 한국어 요약, 게시 문구
+│  ├─ providers/             생성 공급자 (Cloudflare, HF klein, HF Wan 2.2, PixVerse 수동)
+│  ├─ review.py              Gemini 10개 항목 심사
+│  ├─ media.py               FFmpeg 후처리, 수치 검사
+│  ├─ music.py               자체 음악 합성
+│  ├─ budget.py              무료 한도 장부
+│  ├─ storage.py             비공개 저장소
+│  ├─ refs.py                기준 사진 등록
+│  ├─ notify.py              GitHub 이슈 알림
+│  ├─ tiktok.py              틱톡 초안함 전송 (선택)
+│  ├─ state.py               작업·게시 이력
+│  └─ run_summary.py         다른 자동화와 같은 실행 요약 형식
+├─ scripts/state_push.sh     state 브랜치 저장
+├─ tests/                    자동 테스트
+└─ docs/                     아키텍처, 프롬프트 검토, 설정
+```
+
+자세한 흐름과 저장 위치는 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)를 보세요.
+
+## 명령
+
+```powershell
+python -m venv .venv; .venv\Scripts\pip install -r requirements.txt
+```
+
+| 명령 | 하는 일 |
+|---|---|
+| `python -m imjr plan --type dance` | 기획과 프롬프트만 출력 (외부 요청 없음) |
+| `python -m imjr daily` | 오늘 영상 만들기 |
+| `python -m imjr daily --extra` | 하나 더 만들기 (무료 한도 안에서만) |
+| `python -m imjr status` | 최근 작업과 한도 사용량 |
+| `python -m imjr approve <작업>` | 보류 영상 승인 |
+| `python -m imjr ref-add face 사진.jpg --crop 왼쪽,위,오른쪽,아래` | 기준 사진 사본 만들기 (원본은 그대로) |
+| `python -m imjr refs-upload` | 기준 사진을 비공개 저장소에 등록 |
+| `python -m imjr ingest <작업> 영상.mp4 --credits 20` | PixVerse에서 만든 영상 등록 |
+| `python -m imjr doctor` | 연결 점검 |
+| `python -m pytest` | 테스트 |
+
+## 환경 변수
+
+| 이름 | 종류 | 설명 |
+|---|---|---|
+| `HF_TOKEN` | Secret, 필수 | 저장과 영상 생성 |
+| `GEMINI_API_KEY` | Secret, 권장 | 자동 심사. 없으면 모든 영상이 보류 |
+| `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | Secret, 권장 | 키프레임 생성. 없으면 요리가 한 장면 |
+| `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TOKEN_STORE_KEY` | Secret, 선택 | 틱톡 초안함 전송 |
+| `TIKTOK_DELIVERY` | Variable | `manual`(기본) 또는 `inbox` |
+| `VIDEO_GENERATION_MODE`, `VIDEO_PROVIDER` | Variable | `auto`, `hf_wan22`(기본) 또는 `manual`, `pixverse_manual` |
+| `MAX_DAILY_VIDEO_CREDIT` | Variable | PixVerse 하루 크레딧 상한. 기본 30 |
+| `FREE_VIDEO_MODE`, `ENABLE_PAID_API`, `ENABLE_BROWSER_AUTOMATION` | 고정 | `true`, `false`, `false`가 아니면 실행을 거부 |
+
+## 지키는 원칙
+
+- **무료만:** 유료 API를 부르는 코드가 없습니다. 요청 전에 장부로 한도를 확인하고, 부족하면 다음 실행으로 미룹니다.
+- **조랭이만:** 등록한 사진이 없으면 멈춥니다. 다른 강아지 사진을 가져오지 않습니다.
+- **사진 보호:** 사진과 영상은 비공개 저장소에만 둡니다. 이 저장소에 섞이면 CI가 실패합니다.
+- **AI 표시:** 게시 문구에 AI 제작 고지가 항상 들어가고, 알림에서 틱톡 AI 표시를 켜도록 안내합니다.
+- **안전한 장면:** 칼, 불, 뜨거운 기름과 개에게 해로운 식재료를 쓰지 않습니다.
+
+## 작업 내역
+
+### 2026-12-28 · 첫 버전
+
+- 기존 유튜브, 인스타그램, 페이스북, 스레드 자동화를 읽고 재사용할 방식을 정리했습니다. 기존 저장소는 수정하지 않았습니다.
+- 슈퍼 프롬프트를 무료·무인 기준으로 검토하고 8곳을 바꿨습니다. [검토 결과](docs/PROMPT_REVIEW.md)
+- 조랭이 사진 25장 중 강아지만 나온 4장을 기준으로 골랐습니다. AI로 만든 표시가 있는 1장은 뺐습니다.
+- 조랭이 키프레임과 5초 영상을 무료로 실제 생성해 품질을 확인했습니다.
+- 사용자가 준 참고 영상에 맞춰 댄스는 밝은 거실 전신, 요리는 3장면 이야기로 바꿨습니다.
+- 전체 코드, 워크플로, 테스트를 작성했습니다.
+- Cloudflare R2는 결제 수단 등록이 필요해 쓰지 않았습니다. R2 설정 변경은 없습니다.

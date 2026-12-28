@@ -1,0 +1,99 @@
+name: daily
+# PC와 상관없이 GitHub 서버에서 돈다. 예약은 몇 시간까지 늦을 수 있어 백업 시간을 둔다.
+# 이미 끝났으면 건너뛰고, 중간에 멈췄으면 그 자리에서 이어 간다.
+run-name: "daily · ${{ inputs.mode || 'today' }} · ${{ github.event_name }}"
+on:
+  schedule:
+    - cron: "10 14 * * *"
+      timezone: "Asia/Seoul"
+    - cron: "10 16 * * *"
+      timezone: "Asia/Seoul"
+    - cron: "40 18 * * *"
+      timezone: "Asia/Seoul"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "today=오늘 영상 / extra=하나 더 만들기 / approve=보류 영상 승인 / doctor=연결 점검"
+        type: choice
+        options: [today, extra, approve, doctor]
+        default: today
+      type:
+        description: "콘텐츠 유형 (auto=비율대로)"
+        type: choice
+        options: [auto, dance, cooking]
+        default: auto
+      job:
+        description: "approve 할 작업 ID (예: 20261229-01)"
+        type: string
+        default: ""
+concurrency:
+  group: imjr-daily
+  cancel-in-progress: false
+permissions:
+  contents: write      # state 브랜치 저장
+  issues: write        # 완성 알림
+jobs:
+  run:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PYTHONUTF8: "1"
+      MODE: ${{ inputs.mode || 'today' }}
+      TYPE: ${{ inputs.type || 'auto' }}
+      JOB_ID: ${{ inputs.job }}
+      FREE_VIDEO_MODE: "true"
+      ENABLE_PAID_API: "false"
+      ENABLE_BROWSER_AUTOMATION: "false"
+      VIDEO_GENERATION_MODE: ${{ vars.VIDEO_GENERATION_MODE || 'auto' }}
+      VIDEO_PROVIDER: ${{ vars.VIDEO_PROVIDER || 'hf_wan22' }}
+      MAX_DAILY_VIDEO_CREDIT: ${{ vars.MAX_DAILY_VIDEO_CREDIT || '30' }}
+      TIKTOK_DELIVERY: ${{ vars.TIKTOK_DELIVERY || 'manual' }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+      TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+      TOKEN_STORE_KEY: ${{ secrets.TOKEN_STORE_KEY }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: 이력 불러오기
+        run: |
+          if git ls-remote --exit-code origin refs/heads/state >/dev/null; then
+            git fetch -q origin state && git worktree add .state origin/state
+          else
+            git worktree add --orphan -b state .state
+          fi
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: 설치
+        run: |
+          pip install -q -r requirements.txt
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+      - name: 실행
+        run: |
+          if [ -z "$HF_TOKEN" ] && [ "$MODE" != doctor ]; then
+            echo "::notice::HF_TOKEN이 아직 없어 건너뜁니다. docs/SETUP.md 를 따라 등록하면 시작합니다."; exit 0
+          fi
+          args=(); [ "$TYPE" = auto ] || args+=(--type "$TYPE")
+          case "$MODE" in
+            doctor)  python -m imjr doctor ;;
+            approve) python -m imjr approve "$JOB_ID" ;;
+            extra)   python -m imjr daily --extra "${args[@]}" ;;
+            *)       python -m imjr daily "${args[@]}" ;;
+          esac
+      - name: 이력 저장
+        if: always()
+        run: bash scripts/state_push.sh "$MODE $(TZ=Asia/Seoul date +%F)"
+      # 저장소가 공개라서 사진·영상은 아티팩트로 올리지 않는다. 실행 요약만 남긴다
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: imjr-${{ github.run_id }}
+          path: work/run-summary.json
+          retention-days: 14
+          if-no-files-found: ignore

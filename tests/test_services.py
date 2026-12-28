@@ -1,0 +1,167 @@
+"""외부 서비스 규격: 가짜 서버로 요청 모양과 오류 처리를 확인한다."""
+import base64, io, json, types
+import httpx, pytest
+from cryptography.fernet import Fernet
+from PIL import Image
+from imjr import notify, providers, refs, review, tiktok
+from imjr.core import Blocked, Deferred
+from imjr.providers import hf_space
+from imjr.storage import HFStorage
+
+
+def png(size=(768, 1328)):
+    b = io.BytesIO(); Image.new("RGB", size, (9, 9, 9)).save(b, "PNG"); return base64.b64encode(b.getvalue()).decode()
+
+
+@pytest.fixture
+def photo(tmp_path):
+    p = tmp_path / "p.jpg"; Image.new("RGB", (900, 700), (200, 200, 190)).save(p); return p
+
+
+def test_cloudflare_request_and_errors(monkeypatch, photo, tmp_path):
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "acct-test"); monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "cf-test-token")
+    seen = []
+    ok = httpx.MockTransport(lambda r: seen.append(r) or httpx.Response(200, json={"result": {"image": png()}}))
+    p = providers.CloudflareKlein(ok)
+    assert Image.open(p.generate("hi", [photo] * 3, 7, tmp_path / "o.png")).size == (768, 1328)
+    body = seen[0].content
+    assert b'name="input_image_0"' in body and b'name="input_image_2"' in body and b'name="prompt"' in body and "flux-2-klein-4b" in str(seen[0].url)
+    assert max(p._shrink(photo)[1]) < 512 and 110 < p.cost([photo] * 3)[1] < 130
+    for code, kind, name in ((429, Deferred, "cloudflare_quota"), (403, Blocked, "cloudflare_no_access"), (500, Deferred, "cloudflare_unavailable")):
+        with pytest.raises(kind) as e:
+            providers.CloudflareKlein(httpx.MockTransport(lambda r, c=code: httpx.Response(c, text="x"))).generate("hi", [photo], 7, tmp_path / "x.png")
+        assert e.value.code == name
+    with pytest.raises(Deferred):
+        providers.CloudflareKlein(httpx.MockTransport(lambda r: httpx.Response(200, json={"result": {}}))).generate("hi", [photo], 7, tmp_path / "x.png")
+
+
+def test_space_quota_error_is_deferred(monkeypatch, photo, tmp_path):
+    import gradio_client
+    from gradio_client.exceptions import AppError
+    calls = []
+    class Fake:
+        def __init__(self, *a, **k): pass
+        def submit(self, **k):
+            calls.append(k)
+            return types.SimpleNamespace(result=lambda timeout: (_ for _ in ()).throw(AppError(message="You have exceeded your ZeroGPU quota (142s requested vs. 127s left)")))
+    monkeypatch.setattr(gradio_client, "Client", Fake)
+    with pytest.raises(Deferred) as e:
+        providers.HFWan22().generate(photo, "p", "n", 3.5, 1, tmp_path / "v.mp4")
+    assert e.value.code == "zerogpu_quota" and len(calls) == 1 and calls[0]["duration_seconds"] == 3.5
+    assert Image.open(tmp_path / "wan_input.png").size == (480, 832)
+    with pytest.raises(Deferred):
+        hf_space.save({"path": str(tmp_path / "none")}, tmp_path / "v.mp4")
+
+
+def answer(**k):
+    d = {"identity_score": 88, "looks_real": True, "unsafe": False, "items": {i: True for i in review.ITEMS}, "reason_ko": ""} | k
+    return lambda r: httpx.Response(200, json={"modelVersion": "gemini-3.8-flash", "candidates": [{"content": {"parts": [{"text": json.dumps(d)}]}}]})
+
+
+@pytest.mark.parametrize("reply,verdict,failed", [
+    (answer(), "PASS", None), (answer(identity_score=50), "FAIL", "identity_low"), (answer(unsafe=True), "FAIL", "unsafe"), (answer(looks_real=False), "FAIL", "not_realistic"),
+    (answer(items={i: i != "paw_count" for i in review.ITEMS}), "FAIL", "paw_count"), (answer(items={}), "FAIL", "identity"),
+    (lambda r: httpx.Response(429), "UNREVIEWED", None), (lambda r: httpx.Response(200, json={"candidates": []}), "UNREVIEWED", None)])
+def test_review_verdicts(monkeypatch, photo, reply, verdict, failed):
+    monkeypatch.setenv("GEMINI_API_KEY", "gm-test-key")
+    r = review.judge([photo], [photo], "scene", video=True, cuts=2, transport=httpx.MockTransport(reply))
+    assert r["verdict"] == verdict and (failed is None or failed in r["failed"])
+
+
+def test_review_without_key_never_passes(photo):
+    assert review.judge([photo], [photo], "scene", video=False)["verdict"] == "UNREVIEWED"
+
+
+def test_review_call_cap(monkeypatch, photo):
+    monkeypatch.setenv("GEMINI_API_KEY", "gm-test-key"); n = []
+    t = httpx.MockTransport(lambda r: n.append(1) or httpx.Response(429))
+    for _ in range(6): review.judge([photo], [photo], "s", video=False, transport=t)
+    assert len(n) == 8
+
+
+class Tik:
+    """틱톡 서버 흉내."""
+    def __init__(self, init=None, put=201, status="SEND_TO_USER_INBOX", refresh="r2"):
+        self.init, self.put, self.status, self.refresh, self.log = init, put, status, refresh, []
+    def __call__(self, r):
+        u = str(r.url); self.log.append((r.method, u, r.headers.get("content-range"), r.content[:300] if r.method == "POST" else len(r.content)))
+        if "oauth/token" in u:
+            return httpx.Response(200, json={"access_token": "act", "refresh_token": self.refresh} if self.refresh else {"error": "invalid_grant"})
+        if "inbox/video/init" in u:
+            return httpx.Response(200, json=self.init or {"data": {"publish_id": "pid", "upload_url": "https://up.test/x"}, "error": {"code": "ok"}})
+        if r.method == "PUT":
+            if self.put is None: raise httpx.ReadTimeout("x")
+            return httpx.Response(self.put)
+        return httpx.Response(200, json={"data": {"status": self.status, "fail_reason": "frame_rate_check_failed"}, "error": {"code": "ok"}})
+
+
+@pytest.fixture
+def tik(monkeypatch, storage, tmp_path):
+    monkeypatch.setattr(tiktok, "WORK", tmp_path / "w")
+    monkeypatch.setenv("TOKEN_STORE_KEY", Fernet.generate_key().decode()); monkeypatch.setenv("TIKTOK_CLIENT_KEY", "ck-test"); monkeypatch.setenv("TIKTOK_CLIENT_SECRET", "cs-test-1")
+    tiktok._save_token(storage, "r1")
+    v = tmp_path / "v.mp4"; v.write_bytes(b"0" * 3_000_000)
+    return lambda server, size=None: (v.write_bytes(b"0" * size) if size else None, tiktok.send_draft(v, storage, httpx.MockTransport(server), wait=0, tries=2))[1]
+
+
+def test_tiktok_draft_and_token_rotation(tik, storage):
+    s = Tik(); assert tik(s) == "pid"
+    assert [x[2] for x in s.log if x[0] == "PUT"] == ["bytes 0-2999999/3000000"]
+    raw = storage.get(tiktok.TOKEN_KEY).read_bytes()
+    assert b"r2" not in raw and json.loads(tiktok._fernet().decrypt(raw))["refresh_token"] == "r2"
+    s2 = Tik(refresh="r3"); tik(s2); assert b"refresh_token=r2" in s2.log[0][3]
+
+
+def test_tiktok_chunks_follow_rules(tik):
+    s = Tik(); tik(s, 25_000_123)
+    assert [x[2] for x in s.log if x[0] == "PUT"] == ["bytes 0-9999999/25000123", "bytes 10000000-25000122/25000123"]
+
+
+@pytest.mark.parametrize("server,kind,code", [
+    (Tik(refresh=None), Blocked, "tiktok_auth"), (Tik(init={"error": {"code": "scope_not_authorized"}}), Blocked, "tiktok_permission"),
+    (Tik(init={"error": {"code": "spam_risk_too_many_pending_share"}}), Blocked, "tiktok_pending_drafts"), (Tik(init={"error": {"code": "rate_limit_exceeded"}}), Deferred, "tiktok_unavailable"),
+    (Tik(put=500), Deferred, "upload_interrupted"), (Tik(put=None), tiktok.Uncertain, "tiktok_uncertain"),
+    (Tik(status="FAILED"), Blocked, "tiktok_rejected"), (Tik(status="PROCESSING_UPLOAD"), tiktok.Uncertain, "tiktok_uncertain")])
+def test_tiktok_errors(tik, server, kind, code):
+    with pytest.raises(kind) as e:
+        tik(server)
+    assert e.value.code == code
+
+
+def test_public_dataset_refused():
+    api = types.SimpleNamespace(repo_info=lambda *a, **k: types.SimpleNamespace(private=False))
+    with pytest.raises(Blocked) as e:
+        HFStorage("x/y", api)
+    assert e.value.code == "storage_public"
+
+
+def test_dataset_owner_comes_from_token():
+    api = types.SimpleNamespace(whoami=lambda: {"name": "me"}, repo_info=lambda *a, **k: types.SimpleNamespace(private=True))
+    assert HFStorage("imjr-assets", api).link("a.mp4") == "https://huggingface.co/datasets/me/imjr-assets/blob/main/a.mp4"
+
+
+def test_storage_errors_are_sorted():
+    from huggingface_hub.errors import HfHubHTTPError
+    def api(code):
+        def boom(*a, **k): raise HfHubHTTPError("x", response=httpx.Response(code, request=httpx.Request("GET", "https://hf.test")))
+        return types.SimpleNamespace(repo_info=boom)
+    with pytest.raises(Blocked): HFStorage("x/y", api(403))
+    with pytest.raises(Deferred): HFStorage("x/y", api(503))
+
+
+def test_reference_copy_keeps_original(tmp_path, monkeypatch):
+    monkeypatch.setattr(refs, "LOCAL", tmp_path / "refs")
+    src = tmp_path / "orig.jpg"; ex = Image.Exif(); ex[0x010F] = "phone"
+    Image.new("RGB", (2000, 3000), (240, 235, 220)).save(src, exif=ex); before = src.read_bytes()
+    out = refs.prepare(src, "face", (100, 100, 1500, 2100))
+    assert src.read_bytes() == before and max(Image.open(out).size) == 1024 and not Image.open(out).getexif()
+    with pytest.raises(Blocked): refs.prepare(src, "face", (0, 0, 200, 200))
+    with pytest.raises(Blocked): refs.prepare(src, "nobody")
+
+
+def test_issue_state(monkeypatch):
+    assert notify.open_issue("t", "b") is None
+    monkeypatch.setenv("GITHUB_TOKEN", "gh-test-token")
+    t = lambda d, c=200: httpx.MockTransport(lambda r: httpx.Response(c, json=d))
+    assert notify.open_issue("t", "b", t({"number": 3}, 201)) == 3 and notify.closed_as(3, t({"state": "open"})) is None
+    assert notify.closed_as(3, t({"state": "closed", "state_reason": "not_planned"})) == "not_planned" and notify.closed_as(3, t({}, 500)) is None
