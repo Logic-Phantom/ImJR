@@ -1,0 +1,273 @@
+[
+ {
+  "id": "20261228-01",
+  "date": "2026-12-28",
+  "pet_id": "jorangi",
+  "content_type": "dance",
+  "concept": "slow",
+  "env": "living_evening",
+  "outfit": 2,
+  "camera": 1,
+  "light": 0,
+  "ending": 1,
+  "combo_key": "c8c5acb44d7210d3",
+  "seed": 838270078,
+  "prompt_ko": "[AI DOG DANCE] 느린 리듬 댄스 · 저녁 거실 · 크림색 반다나 · 살짝 낮은 각도 · 아침 햇살. 동작: 앞발을 가슴에 모으고 천천히 흔들기, 고개를 갸웃하며 웃는 마무리. 조랭이의 얼굴·털·귀·체형은 기준 사진 그대로 유지합니다.",
+  "prompt_en": "The small fluffy cream-white puppy dances on its hind legs: it sways slowly from side to side with its front paws resting on its chest, its fluffy tail wagging, then tilts its head at the camera, smiling with its tongue slightly out. The dance is cheerful, bouncy and rhythmic, with believable balance and both hind feet staying near the floor. Its face, fur colour, dark muzzle, ears, clothes and paws stay exactly the same from start to finish. Natural dog paws, not hands. The camera stays still. One single continuous shot, the background does not change. Photorealistic live-action footage, natural animal fur detail, realistic individual hair strands, physically plausible animal movement, natural weight and body balance, real-world lighting and shadows, natural lens characteristics, realistic depth of field, natural eye reflections, subtle organic micro movements, real camera recording.",
+  "negative_prompt": "cartoon, anime, 3D animation, CGI character, plastic-looking fur, toy-like dog, plush toy, excessive smoothing, unrealistic facial expression, deformed paws, human hands, human fingers, extra limbs, extra legs, changing coat pattern, changing dog breed, face morphing, flickering fur, unstable body proportions, unnatural camera movement, abrupt scene transition, people, text, subtitles, logo, watermark, knife, open flame, hot oil",
+  "shots": [
+   {
+    "ko": "앞발을 가슴에 모으고 천천히 흔들기",
+    "seconds": 5,
+    "keyframe_prompt": "Photo of the exact same puppy as in the reference photos. Keep its identity unchanged: a very small fluffy puppy with long, soft, slightly messy cream-white fur, folded drop ears covered in long feathery fur with a pale apricot tint, large round dark eyes, a black nose, a very short muzzle with a smudge of dark charcoal-grey fur around the nose and mouth, a slight underbite, a fluffy plumed tail and a compact little body. It wears a small plain cream bandana around its neck. The puppy stands upright on its hind legs like a little dancer, facing the camera, front paws lifted in front of its chest, head slightly tilted, big happy open-mouth smile with a pink tongue. Its whole body from ears to hind paws is visible, centred, filling about two thirds of the frame height, with space above the head and the floor visible below the feet. Setting: a cozy modern living room in the evening, a light rug on a wooden floor, a beige sofa and warm lamps behind, soft bright morning daylight, slightly low angle front view. Vertical 9:16 photo, bright, clean and softly lit, photorealistic, sharp real fur texture with individual strands, natural dog anatomy with two front paws and two hind legs, soft shallow depth of field, no people, no text.",
+    "prompt_en": "The small fluffy cream-white puppy dances on its hind legs: it sways slowly from side to side with its front paws resting on its chest, its fluffy tail wagging, then tilts its head at the camera, smiling with its tongue slightly out. The dance is cheerful, bouncy and rhythmic, with believable balance and both hind feet staying near the floor. Its face, fur colour, dark muzzle, ears, clothes and paws stay exactly the same from start to finish. Natural dog paws, not hands. The camera stays still. One single continuous shot, the background does not change. Photorealistic live-action footage, natural animal fur detail, realistic individual hair strands, physically plausible animal movement, natural weight and body balance, real-world lighting and shadows, natural lens characteristics, realistic depth of field, natural eye reflections, subtle organic micro movements, real camera recording.",
+    "keyframe_key": "jobs/20261228-01/keyframe_1.png",
+    "source_key": "jobs/20261228-01/source_1.mp4",
+    "review": {
+     "verdict": "PASS",
+     "identity": 90,
+     "failed": [],
+     "reason": "",
+     "model": "gemini-3.5-flash-lite"
+    }
+   }
+  ],
+  "duration": 5.1,
+  "aspect_ratio": "9:16",
+  "provider": "hf_wan22",
+  "keyframe_provider": "cloudflare_klein",
+  "dog_reference_id": [
+   "face",
+   "sit",
+   "lie"
+  ],
+  "source_object_key": "jobs/20261228-01/source_1.mp4",
+  "final_object_key": "final/20261228-01/master.mp4",
+  "source_sha256": "9680ad58c2dc852d3398b2d073f921cd",
+  "source_resolution": "480x832@16",
+  "final_resolution": "1080x1920@30",
+  "estimated_credits": 75.7,
+  "actual_credits": 75.7,
+  "credit_unit": "gpu_seconds",
+  "status": "REJECTED",
+  "attempts": 1,
+  "checks": {
+   "motion": [
+    {
+     "metrics": {
+      "min_luma": 133.22,
+      "mean_diff": 2.45,
+      "max_diff": 4.12,
+      "flicker": 1.18,
+      "color_drift": 0.42
+     },
+     "problems": []
+    }
+   ],
+   "video": {
+    "verdict": "FAIL",
+    "identity": 75,
+    "failed": [
+     "proportions",
+     "not_realistic"
+    ],
+    "reason": "강아지가 사람처럼 두 발로 서서 춤을 추는 비정상적인 신체 비율과 동작을 보입니다.",
+    "model": "gemini-3.5-flash-lite"
+   }
+  },
+  "metadata": {
+   "video_title": "밤 열 시의 조랭이",
+   "video_description": "밤 열 시의 조랭이\n조랭이의 느린 리듬 댄스 · Jorangi's slow rhythm dance\nAI로 만든 영상이에요 (실제 강아지 사진을 바탕으로 제작)",
+   "hashtags": [
+    "#조랭이",
+    "#감성강아지",
+    "#slowdance",
+    "#puppy",
+    "#AI영상"
+   ],
+   "category": "Pets & Animals",
+   "content_type": "dance",
+   "is_ai_generated": true,
+   "requires_ai_disclosure": true
+  },
+  "issue": null,
+  "error_message": "맨살 노출과 귀 색 때문에 쓰지 않음",
+  "error_code": "quality_hold",
+  "created_at": "2026-12-28T17:17:18+09:00",
+  "updated_at": "2026-12-28T17:23:13+09:00",
+  "finished_on": "2026-12-28"
+ },
+ {
+  "id": "20261228-02",
+  "date": "2026-12-28",
+  "pet_id": "jorangi",
+  "content_type": "dance",
+  "concept": "living_room",
+  "env": "living_evening",
+  "outfit": 0,
+  "camera": 2,
+  "light": 3,
+  "ending": 2,
+  "combo_key": "5167a32a652d9159",
+  "seed": 1624393641,
+  "prompt_ko": "[AI DOG DANCE] 거실 신나는 댄스 · 저녁 거실 · 옷 없이 자연 그대로 · 살짝 옆으로 선 정면 · 포근한 저녁 조명. 동작: 앞발을 번갈아 높이 들며 엉덩이 흔들기, 눈을 감고 웃으며 마무리. 조랭이의 얼굴·털·귀·체형은 기준 사진 그대로 유지합니다.",
+  "prompt_en": "The small fluffy white puppy dances on its hind legs: it raises one front paw high and then the other in turn, sways its hips from side to side, its fluffy tail wagging, then closes its eyes for a moment in a blissful smile. The dance is cheerful, bouncy and rhythmic, with believable balance and both hind feet staying near the floor. Its face, fur colour, dark muzzle, ears, clothes and paws stay exactly the same from start to finish. Long thick fur keeps covering its belly and lower body. Natural dog paws, not hands. The camera is still with only a very subtle natural sway. One single continuous shot, the background does not change. Photorealistic live-action footage, natural animal fur detail, realistic individual hair strands, physically plausible animal movement, natural weight and body balance, real-world lighting and shadows, natural lens characteristics, realistic depth of field, natural eye reflections, subtle organic micro movements, real camera recording.",
+  "negative_prompt": "cartoon, anime, 3D animation, CGI character, plastic-looking fur, toy-like dog, plush toy, excessive smoothing, unrealistic facial expression, deformed paws, human hands, human fingers, extra limbs, extra legs, changing coat pattern, changing dog breed, face morphing, flickering fur, unstable body proportions, unnatural camera movement, abrupt scene transition, people, text, subtitles, logo, watermark, knife, open flame, hot oil, bare skin, exposed private parts, yellow fur, beige ears",
+  "shots": [
+   {
+    "ko": "앞발을 번갈아 높이 들며 엉덩이 흔들기",
+    "seconds": 5,
+    "keyframe_prompt": "Photo of the exact same puppy as in the reference photos. Keep its identity unchanged: a very small fluffy puppy with long, soft, messy, wispy white fur (white to very light ivory, never yellow or beige), folded drop ears that are the same white as the body with long feathery white fur, large round wide-set dark eyes, a small black nose, a very short flat muzzle with clearly visible dark charcoal-grey fur around the mouth and chin, a slight underbite, a fluffy plumed white tail and a compact little body. It wears nothing, only its natural fur. The puppy stands upright on its hind legs like a little dancer, facing the camera, front paws lifted in front of its chest, head slightly tilted, big happy open-mouth smile with a pink tongue. Its whole body from ears to hind paws is visible, centred, filling about two thirds of the frame height, with space above the head and the floor visible below the feet. Very long, thick, fluffy white fur hangs down over its whole belly, lower body and thighs and covers them completely, so only fur is visible there. Setting: a cozy modern living room in the evening, a light rug on a wooden floor, a beige sofa and warm lamps behind, warm bright evening lamp light, eye-level front view from slightly to the side. Vertical 9:16 photo, bright, clean and softly lit, photorealistic, sharp real fur texture with individual strands, natural dog anatomy with two front paws and two hind legs, soft shallow depth of field, no people, no text.",
+    "prompt_en": "The small fluffy white puppy dances on its hind legs: it raises one front paw high and then the other in turn, sways its hips from side to side, its fluffy tail wagging, then closes its eyes for a moment in a blissful smile. The dance is cheerful, bouncy and rhythmic, with believable balance and both hind feet staying near the floor. Its face, fur colour, dark muzzle, ears, clothes and paws stay exactly the same from start to finish. Long thick fur keeps covering its belly and lower body. Natural dog paws, not hands. The camera is still with only a very subtle natural sway. One single continuous shot, the background does not change. Photorealistic live-action footage, natural animal fur detail, realistic individual hair strands, physically plausible animal movement, natural weight and body balance, real-world lighting and shadows, natural lens characteristics, realistic depth of field, natural eye reflections, subtle organic micro movements, real camera recording.",
+    "keyframe_key": "jobs/20261228-02/keyframe_1.png",
+    "source_key": null,
+    "review": {
+     "verdict": "FAIL",
+     "identity": 90,
+     "failed": [
+      "covered"
+     ],
+     "reason": "배 아래쪽 생식기 주변의 털이 덜 덮여 맨살이 드러나 있습니다.",
+     "model": "gemini-3.5-flash-lite"
+    }
+   }
+  ],
+  "duration": 5,
+  "aspect_ratio": "9:16",
+  "provider": "hf_wan22",
+  "keyframe_provider": "cloudflare_klein",
+  "dog_reference_id": [
+   "face",
+   "sit",
+   "lie"
+  ],
+  "source_object_key": null,
+  "final_object_key": null,
+  "source_sha256": null,
+  "source_resolution": null,
+  "final_resolution": null,
+  "estimated_credits": 75.7,
+  "actual_credits": null,
+  "credit_unit": "gpu_seconds",
+  "status": "REJECTED",
+  "attempts": 1,
+  "checks": {},
+  "metadata": {
+   "video_title": "오늘 기분 최고인 조랭이",
+   "video_description": "오늘 기분 최고인 조랭이\n조랭이의 거실 신나는 댄스 · Jorangi's happy living room dance\nAI로 만든 영상이에요 (실제 강아지 사진을 바탕으로 제작)",
+   "hashtags": [
+    "#조랭이",
+    "#강아지댄스",
+    "#dancingdog",
+    "#강아지일상",
+    "#AI영상"
+   ],
+   "category": "Pets & Animals",
+   "content_type": "dance",
+   "is_ai_generated": true,
+   "requires_ai_disclosure": true
+  },
+  "issue": null,
+  "error_message": "맨살 노출",
+  "error_code": "quality_hold",
+  "created_at": "2026-12-28T17:23:14+09:00",
+  "updated_at": "2026-12-28T17:24:45+09:00",
+  "finished_on": "2026-12-28"
+ },
+ {
+  "id": "20261228-03",
+  "date": "2026-12-28",
+  "pet_id": "jorangi",
+  "content_type": "dance",
+  "concept": "disco",
+  "env": "studio",
+  "outfit": 1,
+  "camera": 1,
+  "light": 1,
+  "ending": 1,
+  "combo_key": "3d94eb677cd489e2",
+  "seed": 1863681570,
+  "prompt_ko": "[AI DOG DANCE] 디스코 댄스 · 댄스 연습실 · 하늘색 니트 멜빵바지 · 살짝 낮은 각도 · 고른 자연광. 동작: 앞발로 하늘 찌르기와 고개 까딱이기, 고개를 갸웃하며 웃는 마무리. 조랭이의 얼굴·털·귀·체형은 기준 사진 그대로 유지합니다.",
+  "prompt_en": "The small fluffy white puppy dances on its hind legs: it points one front paw up to the side and brings it back down to its chest, bobs its head to the beat, its fluffy tail wagging, then tilts its head at the camera, smiling with its tongue slightly out. The dance is cheerful, bouncy and rhythmic, with believable balance and both hind feet staying near the floor. Its face, fur colour, dark muzzle, ears, clothes and paws stay exactly the same from start to finish. The outfit stays on and keeps covering its belly and hips. Natural dog paws, not hands. The camera stays still. One single continuous shot, the background does not change. Photorealistic live-action footage, natural animal fur detail, realistic individual hair strands, physically plausible animal movement, natural weight and body balance, real-world lighting and shadows, natural lens characteristics, realistic depth of field, natural eye reflections, subtle organic micro movements, real camera recording.",
+  "negative_prompt": "cartoon, anime, 3D animation, CGI character, plastic-looking fur, toy-like dog, plush toy, excessive smoothing, unrealistic facial expression, deformed paws, human hands, human fingers, extra limbs, extra legs, changing coat pattern, changing dog breed, face morphing, flickering fur, unstable body proportions, unnatural camera movement, abrupt scene transition, people, text, subtitles, logo, watermark, knife, open flame, hot oil, bare skin, exposed private parts, yellow fur, beige ears",
+  "shots": [
+   {
+    "ko": "앞발로 하늘 찌르기와 고개 까딱이기",
+    "seconds": 5,
+    "keyframe_prompt": "Photo of the exact same puppy as in the reference photos. Keep its identity unchanged: a very small fluffy puppy with long, soft, messy, wispy white fur (white to very light ivory, never yellow or beige), folded drop ears that are the same white as the body with long feathery white fur, large round wide-set dark eyes, a small black nose, a very short flat muzzle with clearly visible dark charcoal-grey fur around the mouth and chin, a slight underbite, a fluffy plumed white tail and a compact little body. It wears soft light blue knitted dog dungarees with a bib that fully cover its chest, belly, hips and upper hind legs. The puppy stands upright on its hind legs like a little dancer, facing the camera, front paws lifted in front of its chest, head slightly tilted, big happy open-mouth smile with a pink tongue. Its whole body from ears to hind paws is visible, centred, filling about two thirds of the frame height, with space above the head and the floor visible below the feet. The outfit is closed in front and between the hind legs, only the fluffy head, front paws, lower hind legs and tail stick out. Setting: a bright clean dance studio with a pale wooden floor and large windows behind, even bright natural daylight, slightly low angle front view. Vertical 9:16 photo, bright, clean and softly lit, photorealistic, sharp real fur texture with individual strands, natural dog anatomy with two front paws and two hind legs, soft shallow depth of field, no people, no text.",
+    "prompt_en": "The small fluffy white puppy dances on its hind legs: it points one front paw up to the side and brings it back down to its chest, bobs its head to the beat, its fluffy tail wagging, then tilts its head at the camera, smiling with its tongue slightly out. The dance is cheerful, bouncy and rhythmic, with believable balance and both hind feet staying near the floor. Its face, fur colour, dark muzzle, ears, clothes and paws stay exactly the same from start to finish. The outfit stays on and keeps covering its belly and hips. Natural dog paws, not hands. The camera stays still. One single continuous shot, the background does not change. Photorealistic live-action footage, natural animal fur detail, realistic individual hair strands, physically plausible animal movement, natural weight and body balance, real-world lighting and shadows, natural lens characteristics, realistic depth of field, natural eye reflections, subtle organic micro movements, real camera recording.",
+    "keyframe_key": "jobs/20261228-03/keyframe_1.png",
+    "source_key": "jobs/20261228-03/source_1.mp4",
+    "review": {
+     "verdict": "PASS",
+     "identity": 95,
+     "failed": [],
+     "reason": "",
+     "model": "gemini-3.5-flash-lite"
+    }
+   }
+  ],
+  "duration": 5.1,
+  "aspect_ratio": "9:16",
+  "provider": "hf_wan22",
+  "keyframe_provider": "cloudflare_klein",
+  "dog_reference_id": [
+   "face",
+   "sit",
+   "lie"
+  ],
+  "source_object_key": "jobs/20261228-03/source_1.mp4",
+  "final_object_key": "final/20261228-03/master.mp4",
+  "source_sha256": "c44191a216b42f8bf9feaadd4dad86d7",
+  "source_resolution": "480x832@16",
+  "final_resolution": "1080x1920@30",
+  "estimated_credits": 75.7,
+  "actual_credits": 75.7,
+  "credit_unit": "gpu_seconds",
+  "status": "READY",
+  "attempts": 2,
+  "checks": {
+   "motion": [
+    {
+     "metrics": {
+      "min_luma": 196.58,
+      "mean_diff": 1.53,
+      "max_diff": 3.55,
+      "flicker": 0.85,
+      "color_drift": 1.23
+     },
+     "problems": []
+    }
+   ],
+   "video": {
+    "verdict": "PASS",
+    "identity": 92,
+    "failed": [],
+    "reason": "",
+    "model": "gemini-3.5-flash-lite"
+   }
+  },
+  "metadata": {
+   "video_title": "하늘색 멜빵바지 입고 아이돌 데뷔 준비 중인 조랭이",
+   "video_description": "하늘색 멜빵바지 입고 아이돌 데뷔 준비 중인 조랭이\n연습실에서 디스코 리듬에 맞춰 열심히 춤추는 조랭이의 완벽한 댄스 실력! 여러분은 조랭이의 데뷔 무대에 맨 앞자리 표를 예매하시겠어요?\nAI로 만든 영상이에요 (실제 강아지 사진을 바탕으로 제작)",
+   "hashtags": [
+    "#조랭이",
+    "#댕댕이댄스",
+    "#dogdance",
+    "#디스코강아지",
+    "#AI영상"
+   ],
+   "category": "Pets & Animals",
+   "content_type": "dance",
+   "is_ai_generated": true,
+   "requires_ai_disclosure": true,
+   "text_source": "ai"
+  },
+  "issue": null,
+  "error_message": null,
+  "error_code": null,
+  "created_at": "2026-12-28T17:24:46+09:00",
+  "updated_at": "2026-12-28T17:31:06+09:00",
+  "finished_on": "2026-12-28"
+ }
+]

@@ -1,0 +1,20 @@
+[
+ {
+  "id": "20261228-01-tiktok",
+  "job_id": "20261228-01",
+  "content_id": null,
+  "platform": "tiktok",
+  "published_at": null,
+  "created_at": "2026-12-28T17:23:13+09:00",
+  "publish_status": "REJECTED"
+ },
+ {
+  "id": "20261228-02-tiktok",
+  "job_id": "20261228-02",
+  "content_id": null,
+  "platform": "tiktok",
+  "published_at": null,
+  "created_at": "2026-12-28T17:24:45+09:00",
+  "publish_status": "REJECTED"
+ }
+]

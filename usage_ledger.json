@@ -1,0 +1,51 @@
+[
+ {
+  "at": "2026-12-28T17:18:31+09:00",
+  "kind": "neurons",
+  "amount": 117.5,
+  "job_id": "20261228-01",
+  "what": "keyframe"
+ },
+ {
+  "at": "2026-12-28T17:18:38+09:00",
+  "kind": "neurons",
+  "amount": 117.5,
+  "job_id": "20261228-01",
+  "what": "keyframe"
+ },
+ {
+  "at": "2026-12-28T17:18:52+09:00",
+  "kind": "gpu_seconds",
+  "amount": 75.7,
+  "job_id": "20261228-01",
+  "what": "video"
+ },
+ {
+  "at": "2026-12-28T17:23:50+09:00",
+  "kind": "neurons",
+  "amount": 117.5,
+  "job_id": "20261228-02",
+  "what": "keyframe"
+ },
+ {
+  "at": "2026-12-28T17:23:57+09:00",
+  "kind": "neurons",
+  "amount": 117.5,
+  "job_id": "20261228-02",
+  "what": "keyframe"
+ },
+ {
+  "at": "2026-12-28T17:24:52+09:00",
+  "kind": "neurons",
+  "amount": 117.5,
+  "job_id": "20261228-03",
+  "what": "keyframe"
+ },
+ {
+  "at": "2026-12-28T17:27:58+09:00",
+  "kind": "gpu_seconds",
+  "amount": 75.7,
+  "job_id": "20261228-03",
+  "what": "video"
+ }
+]
