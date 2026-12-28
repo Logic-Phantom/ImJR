@@ -118,3 +118,10 @@ def test_held_video_is_never_posted(world, state, storage, monkeypatch):
     from conftest import FAIL
     calls = buffered(monkeypatch, ("p1", None)); world.video = FAIL
     assert pipeline.daily(state, storage)["status"] == st.HOLD and not calls
+
+
+def test_video_made_before_connecting_is_scheduled(world, state, storage, monkeypatch):
+    j = pipeline.daily(state, storage); assert j["status"] == st.READY and j["notified"]
+    calls = buffered(monkeypatch, ("p1", "12월 29일 20:30")); monkeypatch.setattr(buffer, "status", lambda i: ("scheduled", None))
+    pipeline.daily(state, storage); pipeline.daily(state, storage)
+    assert state.job(j["id"])["status"] == st.SENT and len(calls) == 1 and world.calls["video"] == len(j["shots"])

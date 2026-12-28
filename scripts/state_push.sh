@@ -4,6 +4,7 @@ set -eu
 cd .state
 git config user.name "imjr-bot"
 git config user.email "imjr-bot@users.noreply.github.com"
+ls ./*.json >/dev/null 2>&1 || exit 0        # 아직 기록이 없는 첫 실행
 git add -A -- '*.json'
 git diff --cached --quiet && exit 0
 git commit -q -m "state: $1"

@@ -254,6 +254,9 @@ def daily(state, storage, content_type: str | None = None, extra: bool = False) 
     if job is None:
         job = create(state, content_type)
         log(f"새 작업 {job['id']}: {job['prompt_ko']}")
+    elif job["status"] == st.READY and env("TIKTOK_DELIVERY") == "buffer" and not job.get("tiktok_sent"):
+        deliver(state, job, storage)            # 자동 게시를 켜기 전에 만든 오늘 영상도 예약한다
+        return job
     elif job["status"] not in st.OPEN and (job["status"] not in st.WAITING_USER or job.get("notified")):
         log(f"오늘 작업은 이미 끝났습니다: {job['id']} {job['status']}")
         return job
