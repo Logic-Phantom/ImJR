@@ -138,7 +138,7 @@ def window() -> int:
     foot.grid(row=9, column=0, columnspan=2, sticky="w", pady=(10, 0))
     root.mainloop()
     missing = [k[1] for k in KEYS if k[0] not in done]
-    print("남은 키: " + ", ".join(missing) if missing else "세 가지 키를 모두 저장했습니다.")
+    print("남은 키: " + ", ".join(missing) if missing else "필요한 키를 모두 저장했습니다.")
     return 1 if missing else 0
 
 

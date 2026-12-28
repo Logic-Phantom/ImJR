@@ -160,7 +160,7 @@ def message(job: dict) -> tuple[str, str]:
 
 
 def deliver(state, job: dict, storage) -> None:
-    """합격 영상만 틱톡 초안으로 보낸다. 공개 게시는 항상 사용자가 누른다."""
+    """합격한 영상을 설정한 방식(buffer: 자동 공개 게시, inbox: 틱톡 초안)으로 보내고 알린다. 보류 영상은 보내지 않는다."""
     if job["status"] == st.READY and env("TIKTOK_DELIVERY", "manual") == "buffer" and not flag("DRY_RUN", False) and not job.get("tiktok_sent"):
         state.update(job, tiktok_sent="SENDING")            # 보내는 중에 끊겨도 두 번 올리지 않는다
         try:
