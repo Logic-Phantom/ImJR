@@ -76,6 +76,10 @@ def pet() -> dict:
     return _yaml("pet_profile.yaml")
 
 
+def bgm() -> dict:
+    return _yaml("music.yaml")
+
+
 def now() -> datetime:
     return datetime.now(KST)
 

@@ -88,7 +88,7 @@ def master(srcs: list[Path], music: Path, out: Path) -> dict:
         args += ["-i", str(src)]
     n = len(srcs)
     chains.append("".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0,fps={m['fps']}[v]")
-    chains.append(f"[{n}:a]atrim=0:{sec:.3f},afade=t=in:d=0.15,afade=t=out:st={max(0, sec - .5):.3f}:d=0.5,loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000[a]")
+    chains.append(f"[{n}:a]atrim=0:{sec:.3f},afade=t=in:d=0.02,afade=t=out:st={max(0, sec - .5):.3f}:d=0.5,loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000[a]")
     out.parent.mkdir(parents=True, exist_ok=True)
     _run(["ffmpeg", "-v", "error", "-y", *args, "-i", str(music), "-filter_complex", ";".join(chains), "-map", "[v]", "-map", "[a]",
           "-c:v", "libx264", "-preset", "medium", "-crf", str(m["crf"]), "-profile:v", "high", "-c:a", "aac", "-b:a", "192k",

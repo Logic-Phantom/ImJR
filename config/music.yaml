@@ -1,0 +1,26 @@
+# 배경 음악. 모두 CC0(퍼블릭 도메인)라 상업적 이용·편집·재배포가 되고 출처 표기 의무가 없다 (2026-12-30 확인).
+# https://creativecommons.org/publicdomain/zero/1.0/
+# config/bgm/<곡>_<번호>.ogg = 원곡의 starts[번호-1]초부터 8마디. 저작권 신고가 들어오면 아래 page와 sha256(원본 파일)을 근거로 쓴다.
+# 새 곡 조건: 곡마다 CC0 표시를 확인할 것, 보컬 없음, 유료 음원 판매처(AudioJungle 등)에도 올라간 곡은 제외.
+# FreePD는 2025년에 문을 닫았다. 라이선스 원문은 https://a.ocv.me/pub/stuff/music/freepd/README.md 에 남아 있고, 파일은 archive.org 보존본과 MD5가 같은 것만 썼다.
+tracks:
+  funshine: {title: "Funshine", artist: "Kevin MacLeod", license: CC0-1.0, page: "https://archive.org/details/freepd", bpm: 96, starts: [82.15, 39.97], sha256: b98b226927367a977377fe4f75d1cf59e4366ca2f444c2c7d23d13e7f506f532}
+  going_bananas: {title: "Going Bananas", artist: "Bryan Teoh", license: CC0-1.0, page: "https://archive.org/details/freepd", bpm: 130, starts: [88.8, 74.03], sha256: 7bc328be13de6d0c275f5344529c14aff6f5bde3d1fb1e9f64503343e1fdaeb0}
+  pickled_pink: {title: "Pickled Pink", artist: "Kevin MacLeod", license: CC0-1.0, page: "https://archive.org/details/freepd", bpm: 100, starts: [153.57, 134.37], sha256: 3eacbde6e5322792cec71bc4942c4f7bff86f6b33e1836a1520db198c475b904}
+  city_sunshine: {title: "City Sunshine", artist: "Kevin MacLeod", license: CC0-1.0, page: "https://archive.org/details/freepd", bpm: 85, starts: [21.49, 138.3], sha256: e05c1bd683174cff77d492b7ac77262ff4617f99f69d82564b66831cf48352d6}
+  beat_one: {title: "Beat One", artist: "Kevin MacLeod", license: CC0-1.0, page: "https://archive.org/details/freepd", bpm: 120, starts: [104.97], sha256: 930dd4c6c88a2abb153f52e56a7c74bd041008f5afa4835602469dba3676aed8}
+  funky_disco_beats: {title: "Funky Disco Beats to Boogie/Woogie to", artist: "Fupi", license: CC0-1.0, page: "https://opengameart.org/content/funky-disco-beats-to-boogiewoogie-to", bpm: 110, starts: [5.39, 71.94], sha256: 89f796ee542f3cfd0fa587a07b4c5bc8856c076e6c836c44b95a78176f9eded6}
+  funky_house: {title: "Funky House", artist: "Of Far Different Nature", license: CC0-1.0, page: "https://opengameart.org/content/funky-house", bpm: 128, starts: [52.47, 26.22], sha256: 2dac2b9ef09a6ec7c3a8fbda54f854aa976dc714f335dd329ca14631ef347967}
+  funked_up: {title: "Funked Up", artist: "Joth", license: CC0-1.0, page: "https://opengameart.org/content/funked-up", bpm: 116, starts: [9.0, 22.1], sha256: 57cd81254a0f4e068535c5421f93b586514332ad2377f81aea190dd91659fff3}
+  raspberry_jam: {title: "Raspberry Jam", artist: "congusbongus", license: CC0-1.0, page: "https://opengameart.org/content/raspberry-jam", bpm: 112.25, starts: [136.53, 42.45], sha256: 99d2ff8088f26abaf5bd0b492e870e46ab798eed4eb71bcad6eb310af1049c12}
+  wednesday_night: {title: "Wednesday Night [Funk Fusion]", artist: "Zane Little Music", license: CC0-1.0, page: "https://opengameart.org/content/wednesday-night-funk-fusion", bpm: 140, starts: [52.45], sha256: 514f0665f7eaa74e9fc687e01e8633b67f8bab3e26de53b66ee68499762f18f3}
+# concepts.yaml의 mood마다 어울리는 구간. 이 중 하나를 작업마다 고른다
+moods:
+  happy: [funshine_1, going_bananas_1, pickled_pink_2]
+  pop: [going_bananas_2, funky_house_1, beat_one_1, wednesday_night_1]
+  disco: [funky_disco_beats_1, funky_disco_beats_2, funky_house_2]
+  hiphop: [raspberry_jam_1, raspberry_jam_2, funked_up_1]
+  slow: [city_sunshine_1, city_sunshine_2]      # 느려도 처지지 않는 85 BPM 그루브
+  cozy: [funshine_2, city_sunshine_2]
+  playful: [funked_up_2, pickled_pink_2, going_bananas_1]
+  fresh: [pickled_pink_1, funshine_2, funked_up_2]

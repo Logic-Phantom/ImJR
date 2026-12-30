@@ -2,7 +2,7 @@ from datetime import timedelta
 import pytest
 from conftest import FAIL, PASS
 from imjr import budget, media, pipeline, refs, state as st, tiktok
-from imjr.core import Blocked, Deferred, now
+from imjr.core import Blocked, Deferred, bgm, concepts, now
 
 
 def run(state, storage, **k):
@@ -16,6 +16,8 @@ def test_dance_day_to_ready(world, state, storage):
     assert "게시 준비" in title and "AI 생성 콘텐츠" in body and "07:30" in body and "#조랭이" in body and j["source_resolution"] == "270x480@16"
     assert f"final/{j['id']}/master.mp4" in body and "huggingface.co" not in body and str(storage.root) not in body
     assert storage.exists(f"jobs/{j['id']}/manifest.json") and storage.exists(f"jobs/{j['id']}/prompt-ko.txt")
+    mood = next(c["mood"] for c in concepts()["dance"] if c["id"] == j["concept"])
+    assert j["music"] in bgm()["moods"][mood], "어떤 곡을 썼는지 남긴다"
 
 
 def test_cooking_story_has_three_shots_within_budget(world, state, storage):

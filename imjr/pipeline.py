@@ -115,7 +115,8 @@ def finish(state, job: dict, storage) -> None:
     if dup := next((j["id"] for j in state.jobs if j["id"] != job["id"] and j.get("source_sha256") == digest), None):
         raise media.BadVideo(f"{dup} 작업과 같은 영상입니다", "duplicate_video")
     con, seconds = prompts.parts(job)["concept"], sum(i["seconds"] for i in infos)
-    out = media.master(srcs, music.write(d / "music.wav", con["mood"], con["bpm"], seconds, job["seed"]), d / "master.mp4")
+    clip = music.pick(con["mood"], job["seed"])
+    out = media.master(srcs, music.write(d / "music.wav", clip, seconds), d / "master.mp4")
     motion = [media.motion_check(s) for s in srcs]                  # 장면마다 검사한다 (계획된 장면 전환은 문제가 아니다)
     problems = sorted({x for m in motion for x in m["problems"]})
     stills = media.stills(d / "master.mp4", cfg()["review"]["frames"], d / "stills")
@@ -126,7 +127,7 @@ def finish(state, job: dict, storage) -> None:
         job["metadata"] = copywriter.write(job, stills[::2], [j["metadata"]["video_title"] for j in state.recent(now(), 60) if j["id"] != job["id"]])
     ok = r["verdict"] == "PASS" and not problems
     why = None if ok else "; ".join(x for x in (", ".join(problems), r["reason"] or ", ".join(r["failed"])) if x)
-    state.update(job, status=st.READY if ok else st.HOLD, final_object_key=key, source_sha256=digest, duration=round(seconds, 1),
+    state.update(job, status=st.READY if ok else st.HOLD, final_object_key=key, source_sha256=digest, duration=round(seconds, 1), music=clip,
                  source_resolution=f"{infos[0]['width']}x{infos[0]['height']}@{infos[0]['fps']:g}", final_resolution=f"{out['width']}x{out['height']}@{out['fps']:g}",
                  error_message=why, error_code=None if ok else "quality_hold", finished_on=now().date().isoformat())
     log(f"검수: {job['status']} 닮음 {r['identity']} {why or ''}")
