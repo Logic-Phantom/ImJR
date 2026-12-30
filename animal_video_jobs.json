@@ -325,7 +325,7 @@
   "estimated_credits": 75.7,
   "actual_credits": 75.7,
   "credit_unit": "gpu_seconds",
-  "status": "SENT_TO_TIKTOK",
+  "status": "POSTED",
   "attempts": 1,
   "checks": {
    "motion": [
@@ -368,11 +368,163 @@
   "error_message": null,
   "error_code": null,
   "created_at": "2026-12-29T15:57:03+09:00",
-  "updated_at": "2026-12-29T15:58:37+09:00",
+  "updated_at": "2026-12-30T15:02:26+09:00",
   "finished_on": "2026-12-29",
   "tiktok_sent": "6b335a1d5a6ad1030a2b06db",
   "delivery": "buffer",
   "post_at": "12월 30일 07:30",
+  "notified": true,
+  "post_url": "https://tiktok.com/@im_jr59/video/7724856973996379413"
+ },
+ {
+  "id": "20261230-01",
+  "date": "2026-12-30",
+  "pet_id": "jorangi",
+  "content_type": "cooking",
+  "concept": "salad",
+  "env": "kitchen_warm",
+  "outfit": 1,
+  "camera": 2,
+  "light": 3,
+  "ending": 2,
+  "combo_key": "45970b130cf83222",
+  "seed": 1456726882,
+  "prompt_ko": "[AI DOG COOKING] 샐러드 만들기 · 따뜻한 저녁 주방 · 발바닥 무늬 하늘색 앞치마와 셰프 모자 · 살짝 옆으로 선 정면 · 포근한 저녁 조명. 장면: 채소 넣기 → 섞기 → 완성, 눈을 감고 웃으며 마무리. 조랭이의 얼굴·털·귀·체형은 기준 사진 그대로 유지합니다.",
+  "prompt_en": "The small fluffy white puppy nudges carrot slices into the bowl with its front paw, looking down at the food and then up at the camera. The movement is slow, gentle and physically believable. It never eats or licks the food, and the food keeps its shape. Its face, fur colour, dark muzzle, ears, clothes and paws stay exactly the same from start to finish. The outfit stays on and keeps covering its belly and hips. Natural dog paws, not hands. The camera is still with only a very subtle natural sway. One single continuous shot, the background does not change. Photorealistic live-action footage, natural animal fur detail, realistic individual hair strands, physically plausible animal movement, natural weight and body balance, real-world lighting and shadows, natural lens characteristics, realistic depth of field, natural eye reflections, subtle organic micro movements, real camera recording.\n\nThe small fluffy white puppy tosses the salad slowly with the wooden spoon, looking down at the food and then up at the camera. The movement is slow, gentle and physically believable. It never eats or licks the food, and the food keeps its shape. Its face, fur colour, dark muzzle, ears, clothes and paws stay exactly the same from start to finish. The outfit stays on and keeps covering its belly and hips. Natural dog paws, not hands. The camera is still with only a very subtle natural sway. One single continuous shot, the background does not change. Photorealistic live-action footage, natural animal fur detail, realistic individual hair strands, physically plausible animal movement, natural weight and body balance, real-world lighting and shadows, natural lens characteristics, realistic depth of field, natural eye reflections, subtle organic micro movements, real camera recording.\n\nThe small fluffy white puppy sways happily behind the bowl, then closes its eyes for a moment in a blissful smile. The movement is slow, gentle and physically believable. It never eats or licks the food, and the food keeps its shape. Its face, fur colour, dark muzzle, ears, clothes and paws stay exactly the same from start to finish. The outfit stays on and keeps covering its belly and hips. Natural dog paws, not hands. The camera is still with only a very subtle natural sway. One single continuous shot, the background does not change. Photorealistic live-action footage, natural animal fur detail, realistic individual hair strands, physically plausible animal movement, natural weight and body balance, real-world lighting and shadows, natural lens characteristics, realistic depth of field, natural eye reflections, subtle organic micro movements, real camera recording.",
+  "negative_prompt": "cartoon, anime, 3D animation, CGI character, plastic-looking fur, toy-like dog, plush toy, excessive smoothing, unrealistic facial expression, deformed paws, human hands, human fingers, extra limbs, extra legs, changing coat pattern, changing dog breed, face morphing, flickering fur, unstable body proportions, unnatural camera movement, abrupt scene transition, people, text, subtitles, logo, watermark, knife, open flame, hot oil, bare skin, exposed private parts, yellow fur, beige ears",
+  "shots": [
+   {
+    "ko": "채소 넣기",
+    "seconds": 3.5,
+    "keyframe_prompt": "Photo of the exact same puppy as in the reference photos. Keep its identity unchanged: a very small fluffy puppy with long, soft, messy, wispy white fur (white to very light ivory, never yellow or beige), folded drop ears that are the same white as the body with long feathery white fur, large round wide-set dark eyes, a small black nose, a very short flat muzzle with clearly visible dark charcoal-grey fur around the mouth and chin, a slight underbite, a fluffy plumed white tail and a compact little body. It wears a pale blue apron with one simple white paw print on the chest and a tall puffy white chef hat. The puppy stands upright behind the counter like a little chef, visible from the waist up, centred, with a focused, curious look. On the counter in front of it: a clear glass bowl of lettuce with small bowls of cucumber and carrot slices beside it. Only safe pre-cut ingredients, no knife and no flame. Setting: a cozy modern beige kitchen with a wooden counter, warm shelf lights, glass jars and herbs behind, warm bright evening lamp light, eye-level front view from slightly to the side. Vertical 9:16 photo, bright, clean and softly lit, photorealistic, sharp real fur texture with individual strands, natural dog anatomy with two front paws and two hind legs, soft shallow depth of field, no people, no text.",
+    "prompt_en": "The small fluffy white puppy nudges carrot slices into the bowl with its front paw, looking down at the food and then up at the camera. The movement is slow, gentle and physically believable. It never eats or licks the food, and the food keeps its shape. Its face, fur colour, dark muzzle, ears, clothes and paws stay exactly the same from start to finish. The outfit stays on and keeps covering its belly and hips. Natural dog paws, not hands. The camera is still with only a very subtle natural sway. One single continuous shot, the background does not change. Photorealistic live-action footage, natural animal fur detail, realistic individual hair strands, physically plausible animal movement, natural weight and body balance, real-world lighting and shadows, natural lens characteristics, realistic depth of field, natural eye reflections, subtle organic micro movements, real camera recording.",
+    "keyframe_key": "jobs/20261230-01/keyframe_1.png",
+    "source_key": "jobs/20261230-01/source_1.mp4",
+    "review": {
+     "verdict": "PASS",
+     "identity": 92,
+     "failed": [],
+     "reason": "",
+     "model": "gemini-3.5-flash-lite"
+    }
+   },
+   {
+    "ko": "섞기",
+    "seconds": 3.5,
+    "keyframe_prompt": "Photo of the exact same puppy as in the reference photos. Keep its identity unchanged: a very small fluffy puppy with long, soft, messy, wispy white fur (white to very light ivory, never yellow or beige), folded drop ears that are the same white as the body with long feathery white fur, large round wide-set dark eyes, a small black nose, a very short flat muzzle with clearly visible dark charcoal-grey fur around the mouth and chin, a slight underbite, a fluffy plumed white tail and a compact little body. It wears a pale blue apron with one simple white paw print on the chest and a tall puffy white chef hat. The puppy stands upright behind the counter like a little chef, visible from the waist up, centred, with a big happy open-mouth smile. On the counter in front of it: a glass bowl of mixed salad, one front paw resting on a wooden spoon in the bowl. Only safe pre-cut ingredients, no knife and no flame. The last reference image is the previous shot of the same video: keep exactly the same kitchen, counter, lighting, camera angle, apron and hat as in it, and change only the food and the paws. Setting: a cozy modern beige kitchen with a wooden counter, warm shelf lights, glass jars and herbs behind, warm bright evening lamp light, eye-level front view from slightly to the side. Vertical 9:16 photo, bright, clean and softly lit, photorealistic, sharp real fur texture with individual strands, natural dog anatomy with two front paws and two hind legs, soft shallow depth of field, no people, no text.",
+    "prompt_en": "The small fluffy white puppy tosses the salad slowly with the wooden spoon, looking down at the food and then up at the camera. The movement is slow, gentle and physically believable. It never eats or licks the food, and the food keeps its shape. Its face, fur colour, dark muzzle, ears, clothes and paws stay exactly the same from start to finish. The outfit stays on and keeps covering its belly and hips. Natural dog paws, not hands. The camera is still with only a very subtle natural sway. One single continuous shot, the background does not change. Photorealistic live-action footage, natural animal fur detail, realistic individual hair strands, physically plausible animal movement, natural weight and body balance, real-world lighting and shadows, natural lens characteristics, realistic depth of field, natural eye reflections, subtle organic micro movements, real camera recording.",
+    "keyframe_key": "jobs/20261230-01/keyframe_2.png",
+    "source_key": "jobs/20261230-01/source_2.mp4",
+    "review": {
+     "verdict": "PASS",
+     "identity": 92,
+     "failed": [],
+     "reason": "",
+     "model": "gemini-3.5-flash-lite"
+    }
+   },
+   {
+    "ko": "완성",
+    "seconds": 3.5,
+    "keyframe_prompt": "Photo of the exact same puppy as in the reference photos. Keep its identity unchanged: a very small fluffy puppy with long, soft, messy, wispy white fur (white to very light ivory, never yellow or beige), folded drop ears that are the same white as the body with long feathery white fur, large round wide-set dark eyes, a small black nose, a very short flat muzzle with clearly visible dark charcoal-grey fur around the mouth and chin, a slight underbite, a fluffy plumed white tail and a compact little body. It wears a pale blue apron with one simple white paw print on the chest and a tall puffy white chef hat. The puppy stands upright behind the counter like a little chef, visible from the waist up, centred, with a big happy open-mouth smile. On the counter in front of it: a colourful fresh salad in a white bowl. Only safe pre-cut ingredients, no knife and no flame. The last reference image is the previous shot of the same video: keep exactly the same kitchen, counter, lighting, camera angle, apron and hat as in it, and change only the food and the paws. Setting: a cozy modern beige kitchen with a wooden counter, warm shelf lights, glass jars and herbs behind, warm bright evening lamp light, eye-level front view from slightly to the side. Vertical 9:16 photo, bright, clean and softly lit, photorealistic, sharp real fur texture with individual strands, natural dog anatomy with two front paws and two hind legs, soft shallow depth of field, no people, no text.",
+    "prompt_en": "The small fluffy white puppy sways happily behind the bowl, then closes its eyes for a moment in a blissful smile. The movement is slow, gentle and physically believable. It never eats or licks the food, and the food keeps its shape. Its face, fur colour, dark muzzle, ears, clothes and paws stay exactly the same from start to finish. The outfit stays on and keeps covering its belly and hips. Natural dog paws, not hands. The camera is still with only a very subtle natural sway. One single continuous shot, the background does not change. Photorealistic live-action footage, natural animal fur detail, realistic individual hair strands, physically plausible animal movement, natural weight and body balance, real-world lighting and shadows, natural lens characteristics, realistic depth of field, natural eye reflections, subtle organic micro movements, real camera recording.",
+    "keyframe_key": "jobs/20261230-01/keyframe_3.png",
+    "source_key": "jobs/20261230-01/source_3.mp4",
+    "review": {
+     "verdict": "PASS",
+     "identity": 90,
+     "failed": [],
+     "reason": "",
+     "model": "gemini-3.5-flash-lite"
+    }
+   }
+  ],
+  "duration": 10.7,
+  "aspect_ratio": "9:16",
+  "provider": "hf_wan22",
+  "keyframe_provider": "cloudflare_klein",
+  "dog_reference_id": [
+   "face",
+   "sit",
+   "front"
+  ],
+  "source_object_key": "jobs/20261230-01/source_1.mp4",
+  "final_object_key": "final/20261230-01/master.mp4",
+  "source_sha256": "cf3c6e561fbb0918bc77549c75212ccc+cb003cef1bf7e453dd0e691ab80c708f+8e5bda3cce23e1d8108216fed1d62193",
+  "source_resolution": "480x832@16",
+  "final_resolution": "1080x1920@30",
+  "estimated_credits": 152.5,
+  "actual_credits": 152.4,
+  "credit_unit": "gpu_seconds",
+  "status": "SENT_TO_TIKTOK",
+  "attempts": 1,
+  "checks": {
+   "motion": [
+    {
+     "metrics": {
+      "min_luma": 145.26,
+      "mean_diff": 5.87,
+      "max_diff": 13.48,
+      "flicker": 1.77,
+      "color_drift": 2.22
+     },
+     "problems": []
+    },
+    {
+     "metrics": {
+      "min_luma": 138.67,
+      "mean_diff": 4.38,
+      "max_diff": 10.5,
+      "flicker": 2.1,
+      "color_drift": 1.01
+     },
+     "problems": []
+    },
+    {
+     "metrics": {
+      "min_luma": 150.83,
+      "mean_diff": 1.07,
+      "max_diff": 3.19,
+      "flicker": 0.45,
+      "color_drift": 2.48
+     },
+     "problems": []
+    }
+   ],
+   "video": {
+    "verdict": "PASS",
+    "identity": 90,
+    "failed": [],
+    "reason": "",
+    "model": "gemini-3.5-flash-lite"
+   }
+  },
+  "metadata": {
+   "video_title": "조랭이 셰프의 특급 샐러드 레시피",
+   "video_description": "조랭이 셰프의 특급 샐러드 레시피\n주방에서 셰프 모자를 쓰고 샐러드를 뚝딱 완성한 조랭이! 오늘 저녁 메뉴는 어떤가요?\nAI로 만든 영상이에요 (실제 강아지 사진을 바탕으로 제작)",
+   "hashtags": [
+    "#조랭이",
+    "#강아지셰프",
+    "#dogchef",
+    "#샐러드",
+    "#AI영상"
+   ],
+   "category": "Pets & Animals",
+   "content_type": "cooking",
+   "is_ai_generated": true,
+   "requires_ai_disclosure": true,
+   "text_source": "ai"
+  },
+  "issue": 3,
+  "error_message": null,
+  "error_code": null,
+  "created_at": "2026-12-30T15:02:27+09:00",
+  "updated_at": "2026-12-30T15:06:45+09:00",
+  "music": "pickled_pink_1",
+  "finished_on": "2026-12-30",
+  "tiktok_sent": "6b349f7457756705bf9efeed",
+  "delivery": "buffer",
+  "post_at": "12월 31일 07:30",
   "notified": true
  }
 ]
