@@ -566,7 +566,7 @@
     "keyframe_prompt": "Photo of the exact same puppy as in the reference photos. Keep its identity unchanged: a very small fluffy puppy with long, soft, messy, wispy white fur (white to very light ivory, never yellow or beige), folded drop ears that are the same white as the body with long feathery white fur, large round wide-set dark eyes, a small black nose, a very short flat muzzle with clearly visible dark charcoal-grey fur around the mouth and chin, a slight underbite, a fluffy plumed white tail and a compact little body. It wears a pale pink apron with one simple white paw print on the chest and a tall puffy white chef hat. The puppy stands upright behind the counter like a little chef, visible from the waist up, centred, with a big happy open-mouth smile. On the counter in front of it: a glass cup of yogurt with sliced strawberries beside it. Only safe pre-cut ingredients, no knife and no flame. The last reference image is the previous shot of the same video: keep exactly the same kitchen, counter, lighting, camera angle, apron and hat as in it, and change only the food and the paws. Setting: a cozy modern beige kitchen with a wooden counter, warm shelf lights, glass jars and herbs behind, warm bright evening lamp light, eye-level front view from slightly to the side. Vertical 9:16 photo, bright, clean and softly lit, photorealistic, sharp real fur texture with individual strands, natural dog anatomy with two front paws and two hind legs, soft shallow depth of field, no people, no text.",
     "prompt_en": "The small fluffy white puppy nudges a strawberry slice into the cup with its front paw, looking down at the food and then up at the camera. The movement is slow, gentle and physically believable. It never eats or licks the food, and the food keeps its shape. Its face, fur colour, dark muzzle, ears, clothes and paws stay exactly the same from start to finish. The outfit stays on and keeps covering its belly and hips. Natural dog paws, not hands. The camera is still with only a very subtle natural sway. One single continuous shot, the background does not change. Photorealistic live-action footage, natural animal fur detail, realistic individual hair strands, physically plausible animal movement, natural weight and body balance, real-world lighting and shadows, natural lens characteristics, realistic depth of field, natural eye reflections, subtle organic micro movements, real camera recording.",
     "keyframe_key": "jobs/20261231-01/keyframe_2.png",
-    "source_key": null,
+    "source_key": "jobs/20261231-01/source_2.mp4",
     "review": {
      "verdict": "PASS",
      "identity": 95,
@@ -581,7 +581,7 @@
     "keyframe_prompt": "Photo of the exact same puppy as in the reference photos. Keep its identity unchanged: a very small fluffy puppy with long, soft, messy, wispy white fur (white to very light ivory, never yellow or beige), folded drop ears that are the same white as the body with long feathery white fur, large round wide-set dark eyes, a small black nose, a very short flat muzzle with clearly visible dark charcoal-grey fur around the mouth and chin, a slight underbite, a fluffy plumed white tail and a compact little body. It wears a pale pink apron with one simple white paw print on the chest and a tall puffy white chef hat. The puppy stands upright behind the counter like a little chef, visible from the waist up, centred, with a big happy open-mouth smile. On the counter in front of it: a finished strawberry yogurt cup with layers. Only safe pre-cut ingredients, no knife and no flame. The last reference image is the previous shot of the same video: keep exactly the same kitchen, counter, lighting, camera angle, apron and hat as in it, and change only the food and the paws. Setting: a cozy modern beige kitchen with a wooden counter, warm shelf lights, glass jars and herbs behind, warm bright evening lamp light, eye-level front view from slightly to the side. Vertical 9:16 photo, bright, clean and softly lit, photorealistic, sharp real fur texture with individual strands, natural dog anatomy with two front paws and two hind legs, soft shallow depth of field, no people, no text.",
     "prompt_en": "The small fluffy white puppy tips its head from side to side beside the cup, then tilts its head at the camera, smiling with its tongue slightly out. The movement is slow, gentle and physically believable. It never eats or licks the food, and the food keeps its shape. Its face, fur colour, dark muzzle, ears, clothes and paws stay exactly the same from start to finish. The outfit stays on and keeps covering its belly and hips. Natural dog paws, not hands. The camera is still with only a very subtle natural sway. One single continuous shot, the background does not change. Photorealistic live-action footage, natural animal fur detail, realistic individual hair strands, physically plausible animal movement, natural weight and body balance, real-world lighting and shadows, natural lens characteristics, realistic depth of field, natural eye reflections, subtle organic micro movements, real camera recording.",
     "keyframe_key": "jobs/20261231-01/keyframe_3.png",
-    "source_key": null,
+    "source_key": "jobs/20261231-01/source_3.mp4",
     "review": {
      "verdict": "PASS",
      "identity": 95,
@@ -591,7 +591,7 @@
     }
    }
   ],
-  "duration": 10.5,
+  "duration": 10.7,
   "aspect_ratio": "9:16",
   "provider": "hf_wan22",
   "keyframe_provider": "cloudflare_klein",
@@ -600,36 +600,83 @@
    "sit",
    "front"
   ],
-  "source_object_key": null,
-  "final_object_key": null,
-  "source_sha256": null,
-  "source_resolution": null,
-  "final_resolution": null,
+  "source_object_key": "jobs/20261231-01/source_1.mp4",
+  "final_object_key": "final/20261231-01/master.mp4",
+  "source_sha256": "49f10bb41015a7a938e3f4cfd3f6b6e5+626b24f9d0736368d084f5c7b4254aeb+d9e6db6a2d75664cb561dfb1bae7a441",
+  "source_resolution": "480x832@16",
+  "final_resolution": "1080x1920@30",
   "estimated_credits": 152.5,
-  "actual_credits": 50.8,
+  "actual_credits": 152.4,
   "credit_unit": "gpu_seconds",
-  "status": "KEYFRAME_READY",
-  "attempts": 2,
-  "checks": {},
+  "status": "SENT_TO_TIKTOK",
+  "attempts": 3,
+  "checks": {
+   "motion": [
+    {
+     "metrics": {
+      "min_luma": 146.02,
+      "mean_diff": 2.67,
+      "max_diff": 6.13,
+      "flicker": 0.93,
+      "color_drift": 1.09
+     },
+     "problems": []
+    },
+    {
+     "metrics": {
+      "min_luma": 143.45,
+      "mean_diff": 2.27,
+      "max_diff": 6.29,
+      "flicker": 1.35,
+      "color_drift": 0.87
+     },
+     "problems": []
+    },
+    {
+     "metrics": {
+      "min_luma": 141.37,
+      "mean_diff": 3.42,
+      "max_diff": 8.16,
+      "flicker": 1.07,
+      "color_drift": 1.91
+     },
+     "problems": []
+    }
+   ],
+   "video": {
+    "verdict": "PASS",
+    "identity": 92,
+    "failed": [],
+    "reason": "",
+    "model": "gemini-3.5-flash-lite"
+   }
+  },
   "metadata": {
-   "video_title": "한 개만 먹겠다는 표정",
-   "video_description": "한 개만 먹겠다는 표정\n조랭이의 딸기 요거트 컵 · Jorangi making a strawberry yogurt cup\nAI로 만든 영상이에요 (실제 강아지 사진을 바탕으로 제작)",
+   "video_title": "조랭이 셰프의 딸기 요거트 맛보실래요?",
+   "video_description": "조랭이 셰프의 딸기 요거트 맛보실래요?\n발바닥 앞치마 입고 요리하는 조랭이, 너무 귀여워서 심장 조심하세요! 여러분은 오늘 저녁으로 어떤 맛있는 음식을 드셨나요?\nAI로 만든 영상이에요 (실제 강아지 사진을 바탕으로 제작)",
    "hashtags": [
     "#조랭이",
-    "#딸기디저트",
-    "#strawberry",
     "#강아지일상",
+    "#요리하는강아지",
+    "#DogChef",
     "#AI영상"
    ],
    "category": "Pets & Animals",
    "content_type": "cooking",
    "is_ai_generated": true,
-   "requires_ai_disclosure": true
+   "requires_ai_disclosure": true,
+   "text_source": "ai"
   },
-  "issue": null,
-  "error_message": "zerogpu-aoti/wan2-2-fp8da-aoti-faster 연결 실패 (ReadTimeout)",
-  "error_code": "space_unavailable",
+  "issue": 4,
+  "error_message": null,
+  "error_code": null,
   "created_at": "2026-12-31T15:02:44+09:00",
-  "updated_at": "2026-12-31T16:58:52+09:00"
+  "updated_at": "2026-12-31T18:52:59+09:00",
+  "music": "pickled_pink_1",
+  "finished_on": "2026-12-31",
+  "tiktok_sent": "6b3625fa2d966fc1e31bf2d4",
+  "delivery": "buffer",
+  "post_at": "01월 01일 07:30",
+  "notified": true
  }
 ]
