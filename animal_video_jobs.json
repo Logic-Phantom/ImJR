@@ -609,7 +609,7 @@
   "actual_credits": 50.8,
   "credit_unit": "gpu_seconds",
   "status": "KEYFRAME_READY",
-  "attempts": 1,
+  "attempts": 2,
   "checks": {},
   "metadata": {
    "video_title": "한 개만 먹겠다는 표정",
@@ -627,9 +627,9 @@
    "requires_ai_disclosure": true
   },
   "issue": null,
-  "error_message": "무료 한도 보호: video에 51 필요, 사용 203/240 (gpu_seconds)",
-  "error_code": "free_quota_guard",
+  "error_message": "zerogpu-aoti/wan2-2-fp8da-aoti-faster 연결 실패 (ReadTimeout)",
+  "error_code": "space_unavailable",
   "created_at": "2026-12-31T15:02:44+09:00",
-  "updated_at": "2026-12-31T15:04:09+09:00"
+  "updated_at": "2026-12-31T16:58:52+09:00"
  }
 ]

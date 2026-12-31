@@ -152,5 +152,12 @@
   "amount": 50.8,
   "job_id": "20261231-01",
   "what": "video"
+ },
+ {
+  "at": "2026-12-31T16:58:46+09:00",
+  "kind": "gpu_seconds",
+  "amount": 50.8,
+  "job_id": "20261231-01",
+  "what": "video"
  }
 ]
