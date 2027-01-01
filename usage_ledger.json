@@ -173,5 +173,19 @@
   "amount": 50.8,
   "job_id": "20261231-01",
   "what": "video"
+ },
+ {
+  "at": "2027-01-01T15:37:54+09:00",
+  "kind": "neurons",
+  "amount": 117.5,
+  "job_id": "20270101-01",
+  "what": "keyframe"
+ },
+ {
+  "at": "2027-01-01T15:38:29+09:00",
+  "kind": "gpu_seconds",
+  "amount": 75.7,
+  "job_id": "20270101-01",
+  "what": "video"
  }
 ]

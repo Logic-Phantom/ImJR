@@ -608,7 +608,7 @@
   "estimated_credits": 152.5,
   "actual_credits": 152.4,
   "credit_unit": "gpu_seconds",
-  "status": "SENT_TO_TIKTOK",
+  "status": "POSTED",
   "attempts": 3,
   "checks": {
    "motion": [
@@ -671,12 +671,114 @@
   "error_message": null,
   "error_code": null,
   "created_at": "2026-12-31T15:02:44+09:00",
-  "updated_at": "2026-12-31T18:52:59+09:00",
+  "updated_at": "2027-01-01T15:36:52+09:00",
   "music": "pickled_pink_1",
   "finished_on": "2026-12-31",
   "tiktok_sent": "6b3625fa2d966fc1e31bf2d4",
   "delivery": "buffer",
   "post_at": "01월 01일 07:30",
+  "notified": true,
+  "post_url": "https://tiktok.com/@im_jr59/video/7725599136380194069"
+ },
+ {
+  "id": "20270101-01",
+  "date": "2027-01-01",
+  "pet_id": "jorangi",
+  "content_type": "dance",
+  "concept": "kitchen_beat",
+  "env": "kitchen_floor",
+  "outfit": 1,
+  "camera": 0,
+  "light": 2,
+  "ending": 1,
+  "combo_key": "aadde0dbd5955987",
+  "seed": 1490142189,
+  "prompt_ko": "[AI DOG DANCE] 주방 비트 댄스 · 주방 한가운데 · 하늘색 니트 멜빵바지 · 정면, 눈높이 · 자연광과 따뜻한 조명. 동작: 몸 전체로 박자 타며 앞발 구르기, 고개를 갸웃하며 웃는 마무리. 조랭이의 얼굴·털·귀·체형은 기준 사진 그대로 유지합니다.",
+  "prompt_en": "The small fluffy white puppy dances on its hind legs: it bobs its whole body to the beat, pats the air with its front paws one after the other, its fluffy tail wagging, then tilts its head at the camera, smiling with its tongue slightly out. The dance is cheerful, bouncy and rhythmic, with believable balance and both hind feet staying near the floor. Its face, fur colour, dark muzzle, ears, clothes and paws stay exactly the same from start to finish. The outfit stays on and keeps covering its belly and hips. Natural dog paws, not hands. The camera is fixed on a tripod. One single continuous shot, the background does not change. Photorealistic live-action footage, natural animal fur detail, realistic individual hair strands, physically plausible animal movement, natural weight and body balance, real-world lighting and shadows, natural lens characteristics, realistic depth of field, natural eye reflections, subtle organic micro movements, real camera recording.",
+  "negative_prompt": "cartoon, anime, 3D animation, CGI character, plastic-looking fur, toy-like dog, plush toy, excessive smoothing, unrealistic facial expression, deformed paws, human hands, human fingers, extra limbs, extra legs, changing coat pattern, changing dog breed, face morphing, flickering fur, unstable body proportions, unnatural camera movement, abrupt scene transition, people, text, subtitles, logo, watermark, knife, open flame, hot oil, bare skin, exposed private parts, yellow fur, beige ears",
+  "shots": [
+   {
+    "ko": "몸 전체로 박자 타며 앞발 구르기",
+    "seconds": 5,
+    "keyframe_prompt": "Photo of the exact same puppy as in the reference photos. Keep its identity unchanged: a very small fluffy puppy with long, soft, messy, wispy white fur (white to very light ivory, never yellow or beige), folded drop ears that are the same white as the body with long feathery white fur, large round wide-set dark eyes, a small black nose, a very short flat muzzle with clearly visible dark charcoal-grey fur around the mouth and chin, a slight underbite, a fluffy plumed white tail and a compact little body. It wears soft light blue knitted dog dungarees with a bib that fully cover its chest, belly, hips and upper hind legs. The puppy stands upright on its hind legs like a little dancer, facing the camera, front paws lifted in front of its chest, head slightly tilted, big happy open-mouth smile with a pink tongue. Its whole body from ears to hind paws is visible, centred, filling about two thirds of the frame height, with space above the head and the floor visible below the feet. The outfit is closed in front and between the hind legs, only the fluffy head, front paws, lower hind legs and tail stick out. Setting: the floor of a bright modern cream kitchen with a small light rug, cabinets and green plants behind, soft daylight mixed with warm lamp light, eye-level front view. Vertical 9:16 photo, bright, clean and softly lit, photorealistic, sharp real fur texture with individual strands, natural dog anatomy with two front paws and two hind legs, soft shallow depth of field, no people, no text.",
+    "prompt_en": "The small fluffy white puppy dances on its hind legs: it bobs its whole body to the beat, pats the air with its front paws one after the other, its fluffy tail wagging, then tilts its head at the camera, smiling with its tongue slightly out. The dance is cheerful, bouncy and rhythmic, with believable balance and both hind feet staying near the floor. Its face, fur colour, dark muzzle, ears, clothes and paws stay exactly the same from start to finish. The outfit stays on and keeps covering its belly and hips. Natural dog paws, not hands. The camera is fixed on a tripod. One single continuous shot, the background does not change. Photorealistic live-action footage, natural animal fur detail, realistic individual hair strands, physically plausible animal movement, natural weight and body balance, real-world lighting and shadows, natural lens characteristics, realistic depth of field, natural eye reflections, subtle organic micro movements, real camera recording.",
+    "keyframe_key": "jobs/20270101-01/keyframe_1.png",
+    "source_key": "jobs/20270101-01/source_1.mp4",
+    "review": {
+     "verdict": "PASS",
+     "identity": 95,
+     "failed": [],
+     "reason": "",
+     "model": "gemini-3.5-flash-lite"
+    }
+   }
+  ],
+  "duration": 5.1,
+  "aspect_ratio": "9:16",
+  "provider": "hf_wan22",
+  "keyframe_provider": "cloudflare_klein",
+  "dog_reference_id": [
+   "face",
+   "sit",
+   "lie"
+  ],
+  "source_object_key": "jobs/20270101-01/source_1.mp4",
+  "final_object_key": "final/20270101-01/master.mp4",
+  "source_sha256": "768de58363ac3c13e409ab15b3963913",
+  "source_resolution": "480x832@16",
+  "final_resolution": "1080x1920@30",
+  "estimated_credits": 75.7,
+  "actual_credits": 75.7,
+  "credit_unit": "gpu_seconds",
+  "status": "SENT_TO_TIKTOK",
+  "attempts": 1,
+  "checks": {
+   "motion": [
+    {
+     "metrics": {
+      "min_luma": 190.55,
+      "mean_diff": 3.29,
+      "max_diff": 6.5,
+      "flicker": 2.47,
+      "color_drift": 0.58
+     },
+     "problems": []
+    }
+   ],
+   "video": {
+    "verdict": "PASS",
+    "identity": 95,
+    "failed": [],
+    "reason": "",
+    "model": "gemini-3.5-flash-lite"
+   }
+  },
+  "metadata": {
+   "video_title": "주방을 클럽으로 만든 조랭이",
+   "video_description": "주방을 클럽으로 만든 조랭이\n하늘색 멜빵바지 입고 신나게 리듬 타는 조랭이의 댄스 실력 어때요? 같이 춤추고 싶은 사람 모두 모여라!\nAI로 만든 영상이에요 (실제 강아지 사진을 바탕으로 제작)",
+   "hashtags": [
+    "#조랭이",
+    "#강아지댄스",
+    "#dogdance",
+    "#주방댄스",
+    "#AI영상"
+   ],
+   "category": "Pets & Animals",
+   "content_type": "dance",
+   "is_ai_generated": true,
+   "requires_ai_disclosure": true,
+   "text_source": "ai"
+  },
+  "issue": 5,
+  "error_message": null,
+  "error_code": null,
+  "created_at": "2027-01-01T15:36:52+09:00",
+  "updated_at": "2027-01-01T15:40:08+09:00",
+  "music": "funked_up_1",
+  "finished_on": "2027-01-01",
+  "tiktok_sent": "6b374a474ded4d9c91ccbd67",
+  "delivery": "buffer",
+  "post_at": "01월 02일 07:30",
   "notified": true
  }
 ]
