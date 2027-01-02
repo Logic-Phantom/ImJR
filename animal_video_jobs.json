@@ -730,7 +730,7 @@
   "estimated_credits": 75.7,
   "actual_credits": 75.7,
   "credit_unit": "gpu_seconds",
-  "status": "SENT_TO_TIKTOK",
+  "status": "POSTED",
   "attempts": 1,
   "checks": {
    "motion": [
@@ -773,12 +773,164 @@
   "error_message": null,
   "error_code": null,
   "created_at": "2027-01-01T15:36:52+09:00",
-  "updated_at": "2027-01-01T15:40:08+09:00",
+  "updated_at": "2027-01-02T14:54:41+09:00",
   "music": "funked_up_1",
   "finished_on": "2027-01-01",
   "tiktok_sent": "6b374a474ded4d9c91ccbd67",
   "delivery": "buffer",
   "post_at": "01월 02일 07:30",
+  "notified": true,
+  "post_url": "https://tiktok.com/@im_jr59/video/7725970222754106642"
+ },
+ {
+  "id": "20270102-01",
+  "date": "2027-01-02",
+  "pet_id": "jorangi",
+  "content_type": "cooking",
+  "concept": "pasta",
+  "env": "kitchen_cream",
+  "outfit": 0,
+  "camera": 1,
+  "light": 1,
+  "ending": 1,
+  "combo_key": "b5bf9726cb83a69e",
+  "seed": 1479751756,
+  "prompt_ko": "[AI DOG COOKING] 생파스타 만들기 · 크림색 주방 · 발바닥 무늬 크림색 앞치마와 셰프 모자 · 살짝 낮은 각도 · 고른 자연광. 장면: 반죽하기 → 면 토닥이기 → 완성, 고개를 갸웃하며 웃는 마무리. 조랭이의 얼굴·털·귀·체형은 기준 사진 그대로 유지합니다.",
+  "prompt_en": "The small fluffy white puppy kneads the dough gently with both front paws, looking down at the food and then up at the camera. The movement is slow, gentle and physically believable. It never eats or licks the food, and the food keeps its shape. Its face, fur colour, dark muzzle, ears, clothes and paws stay exactly the same from start to finish. The outfit stays on and keeps covering its belly and hips. Natural dog paws, not hands. The camera stays still. One single continuous shot, the background does not change. Photorealistic live-action footage, natural animal fur detail, realistic individual hair strands, physically plausible animal movement, natural weight and body balance, real-world lighting and shadows, natural lens characteristics, realistic depth of field, natural eye reflections, subtle organic micro movements, real camera recording.\n\nThe small fluffy white puppy pats one pasta nest softly with its front paw, looking down at the food and then up at the camera. The movement is slow, gentle and physically believable. It never eats or licks the food, and the food keeps its shape. Its face, fur colour, dark muzzle, ears, clothes and paws stay exactly the same from start to finish. The outfit stays on and keeps covering its belly and hips. Natural dog paws, not hands. The camera stays still. One single continuous shot, the background does not change. Photorealistic live-action footage, natural animal fur detail, realistic individual hair strands, physically plausible animal movement, natural weight and body balance, real-world lighting and shadows, natural lens characteristics, realistic depth of field, natural eye reflections, subtle organic micro movements, real camera recording.\n\nThe small fluffy white puppy leans in to smell the pasta, then tilts its head at the camera, smiling with its tongue slightly out. The movement is slow, gentle and physically believable. It never eats or licks the food, and the food keeps its shape. Its face, fur colour, dark muzzle, ears, clothes and paws stay exactly the same from start to finish. The outfit stays on and keeps covering its belly and hips. Natural dog paws, not hands. The camera stays still. One single continuous shot, the background does not change. Photorealistic live-action footage, natural animal fur detail, realistic individual hair strands, physically plausible animal movement, natural weight and body balance, real-world lighting and shadows, natural lens characteristics, realistic depth of field, natural eye reflections, subtle organic micro movements, real camera recording.",
+  "negative_prompt": "cartoon, anime, 3D animation, CGI character, plastic-looking fur, toy-like dog, plush toy, excessive smoothing, unrealistic facial expression, deformed paws, human hands, human fingers, extra limbs, extra legs, changing coat pattern, changing dog breed, face morphing, flickering fur, unstable body proportions, unnatural camera movement, abrupt scene transition, people, text, subtitles, logo, watermark, knife, open flame, hot oil, bare skin, exposed private parts, yellow fur, beige ears",
+  "shots": [
+   {
+    "ko": "반죽하기",
+    "seconds": 3.5,
+    "keyframe_prompt": "Photo of the exact same puppy as in the reference photos. Keep its identity unchanged: a very small fluffy puppy with long, soft, messy, wispy white fur (white to very light ivory, never yellow or beige), folded drop ears that are the same white as the body with long feathery white fur, large round wide-set dark eyes, a small black nose, a very short flat muzzle with clearly visible dark charcoal-grey fur around the mouth and chin, a slight underbite, a fluffy plumed white tail and a compact little body. It wears a cream apron with one simple black paw print on the chest and a tall puffy white chef hat. The puppy stands upright behind the counter like a little chef, visible from the waist up, centred, with a focused, curious look. On the counter in front of it: a ball of yellow pasta dough on the floured counter with both front paws on it. Only safe pre-cut ingredients, no knife and no flame. Setting: a bright modern cream kitchen with a wooden counter, open shelves with glass jars, steel canisters, green herbs and a window behind, even bright natural daylight, slightly low angle front view. Vertical 9:16 photo, bright, clean and softly lit, photorealistic, sharp real fur texture with individual strands, natural dog anatomy with two front paws and two hind legs, soft shallow depth of field, no people, no text.",
+    "prompt_en": "The small fluffy white puppy kneads the dough gently with both front paws, looking down at the food and then up at the camera. The movement is slow, gentle and physically believable. It never eats or licks the food, and the food keeps its shape. Its face, fur colour, dark muzzle, ears, clothes and paws stay exactly the same from start to finish. The outfit stays on and keeps covering its belly and hips. Natural dog paws, not hands. The camera stays still. One single continuous shot, the background does not change. Photorealistic live-action footage, natural animal fur detail, realistic individual hair strands, physically plausible animal movement, natural weight and body balance, real-world lighting and shadows, natural lens characteristics, realistic depth of field, natural eye reflections, subtle organic micro movements, real camera recording.",
+    "keyframe_key": "jobs/20270102-01/keyframe_1.png",
+    "source_key": "jobs/20270102-01/source_1.mp4",
+    "review": {
+     "verdict": "PASS",
+     "identity": 92,
+     "failed": [],
+     "reason": "",
+     "model": "gemini-3.5-flash-lite"
+    }
+   },
+   {
+    "ko": "면 토닥이기",
+    "seconds": 3.5,
+    "keyframe_prompt": "Photo of the exact same puppy as in the reference photos. Keep its identity unchanged: a very small fluffy puppy with long, soft, messy, wispy white fur (white to very light ivory, never yellow or beige), folded drop ears that are the same white as the body with long feathery white fur, large round wide-set dark eyes, a small black nose, a very short flat muzzle with clearly visible dark charcoal-grey fur around the mouth and chin, a slight underbite, a fluffy plumed white tail and a compact little body. It wears a cream apron with one simple black paw print on the chest and a tall puffy white chef hat. The puppy stands upright behind the counter like a little chef, visible from the waist up, centred, with a big happy open-mouth smile. On the counter in front of it: neat nests of fresh uncooked pasta on a floured wooden board. Only safe pre-cut ingredients, no knife and no flame. The last reference image is the previous shot of the same video: keep exactly the same kitchen, counter, lighting, camera angle, apron and hat as in it, and change only the food and the paws. Setting: a bright modern cream kitchen with a wooden counter, open shelves with glass jars, steel canisters, green herbs and a window behind, even bright natural daylight, slightly low angle front view. Vertical 9:16 photo, bright, clean and softly lit, photorealistic, sharp real fur texture with individual strands, natural dog anatomy with two front paws and two hind legs, soft shallow depth of field, no people, no text.",
+    "prompt_en": "The small fluffy white puppy pats one pasta nest softly with its front paw, looking down at the food and then up at the camera. The movement is slow, gentle and physically believable. It never eats or licks the food, and the food keeps its shape. Its face, fur colour, dark muzzle, ears, clothes and paws stay exactly the same from start to finish. The outfit stays on and keeps covering its belly and hips. Natural dog paws, not hands. The camera stays still. One single continuous shot, the background does not change. Photorealistic live-action footage, natural animal fur detail, realistic individual hair strands, physically plausible animal movement, natural weight and body balance, real-world lighting and shadows, natural lens characteristics, realistic depth of field, natural eye reflections, subtle organic micro movements, real camera recording.",
+    "keyframe_key": "jobs/20270102-01/keyframe_2.png",
+    "source_key": "jobs/20270102-01/source_2.mp4",
+    "review": {
+     "verdict": "PASS",
+     "identity": 95,
+     "failed": [],
+     "reason": "",
+     "model": "gemini-3.5-flash-lite"
+    }
+   },
+   {
+    "ko": "완성",
+    "seconds": 3.5,
+    "keyframe_prompt": "Photo of the exact same puppy as in the reference photos. Keep its identity unchanged: a very small fluffy puppy with long, soft, messy, wispy white fur (white to very light ivory, never yellow or beige), folded drop ears that are the same white as the body with long feathery white fur, large round wide-set dark eyes, a small black nose, a very short flat muzzle with clearly visible dark charcoal-grey fur around the mouth and chin, a slight underbite, a fluffy plumed white tail and a compact little body. It wears a cream apron with one simple black paw print on the chest and a tall puffy white chef hat. The puppy stands upright behind the counter like a little chef, visible from the waist up, centred, with a big happy open-mouth smile. On the counter in front of it: a white plate of pasta with a light cream sauce and a basil leaf. Only safe pre-cut ingredients, no knife and no flame. The last reference image is the previous shot of the same video: keep exactly the same kitchen, counter, lighting, camera angle, apron and hat as in it, and change only the food and the paws. Setting: a bright modern cream kitchen with a wooden counter, open shelves with glass jars, steel canisters, green herbs and a window behind, even bright natural daylight, slightly low angle front view. Vertical 9:16 photo, bright, clean and softly lit, photorealistic, sharp real fur texture with individual strands, natural dog anatomy with two front paws and two hind legs, soft shallow depth of field, no people, no text.",
+    "prompt_en": "The small fluffy white puppy leans in to smell the pasta, then tilts its head at the camera, smiling with its tongue slightly out. The movement is slow, gentle and physically believable. It never eats or licks the food, and the food keeps its shape. Its face, fur colour, dark muzzle, ears, clothes and paws stay exactly the same from start to finish. The outfit stays on and keeps covering its belly and hips. Natural dog paws, not hands. The camera stays still. One single continuous shot, the background does not change. Photorealistic live-action footage, natural animal fur detail, realistic individual hair strands, physically plausible animal movement, natural weight and body balance, real-world lighting and shadows, natural lens characteristics, realistic depth of field, natural eye reflections, subtle organic micro movements, real camera recording.",
+    "keyframe_key": "jobs/20270102-01/keyframe_3.png",
+    "source_key": "jobs/20270102-01/source_3.mp4",
+    "review": {
+     "verdict": "PASS",
+     "identity": 95,
+     "failed": [],
+     "reason": "",
+     "model": "gemini-3.5-flash-lite"
+    }
+   }
+  ],
+  "duration": 10.7,
+  "aspect_ratio": "9:16",
+  "provider": "hf_wan22",
+  "keyframe_provider": "cloudflare_klein",
+  "dog_reference_id": [
+   "face",
+   "sit",
+   "front"
+  ],
+  "source_object_key": "jobs/20270102-01/source_1.mp4",
+  "final_object_key": "final/20270102-01/master.mp4",
+  "source_sha256": "2f97c8227946fcf6e7bff16a88141c6e+9a7ec062a53f5a114b9dcaf05e48f7d3+d97d676d3daa4e33e151c94a087c4f3a",
+  "source_resolution": "480x832@16",
+  "final_resolution": "1080x1920@30",
+  "estimated_credits": 152.5,
+  "actual_credits": 152.4,
+  "credit_unit": "gpu_seconds",
+  "status": "SENT_TO_TIKTOK",
+  "attempts": 1,
+  "checks": {
+   "motion": [
+    {
+     "metrics": {
+      "min_luma": 186.89,
+      "mean_diff": 2.33,
+      "max_diff": 5.67,
+      "flicker": 0.7,
+      "color_drift": 1.28
+     },
+     "problems": []
+    },
+    {
+     "metrics": {
+      "min_luma": 189.93,
+      "mean_diff": 1.97,
+      "max_diff": 4.48,
+      "flicker": 0.3,
+      "color_drift": 0.8
+     },
+     "problems": []
+    },
+    {
+     "metrics": {
+      "min_luma": 187.09,
+      "mean_diff": 2.29,
+      "max_diff": 5.65,
+      "flicker": 0.84,
+      "color_drift": 2.63
+     },
+     "problems": []
+    }
+   ],
+   "video": {
+    "verdict": "PASS",
+    "identity": 92,
+    "failed": [],
+    "reason": "",
+    "model": "gemini-3.5-flash-lite"
+   }
+  },
+  "metadata": {
+   "video_title": "조랭이 셰프의 수제 생파스타 맛볼 사람?",
+   "video_description": "조랭이 셰프의 수제 생파스타 맛볼 사람?\n반죽부터 플레이팅까지 완벽한 조랭이 셰프의 특급 파스타! 오늘 저녁 메뉴는 파스타 어떠세요?\nAI로 만든 영상이에요 (실제 강아지 사진을 바탕으로 제작)",
+   "hashtags": [
+    "#조랭이",
+    "#생파스타",
+    "#dogcooking",
+    "#파스타",
+    "#AI영상"
+   ],
+   "category": "Pets & Animals",
+   "content_type": "cooking",
+   "is_ai_generated": true,
+   "requires_ai_disclosure": true,
+   "text_source": "ai"
+  },
+  "issue": 6,
+  "error_message": null,
+  "error_code": null,
+  "created_at": "2027-01-02T14:54:41+09:00",
+  "updated_at": "2027-01-02T14:58:19+09:00",
+  "music": "city_sunshine_2",
+  "finished_on": "2027-01-02",
+  "tiktok_sent": "6b3891fa5491fab3508be13e",
+  "delivery": "buffer",
+  "post_at": "01월 03일 07:30",
   "notified": true
  }
 ]
